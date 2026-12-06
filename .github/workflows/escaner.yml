@@ -57,5 +57,5 @@ jobs:
           username: ${{ secrets.HOSTINGER_FTP_USER }}
           password: ${{ secrets.HOSTINGER_FTP_PASS }}
           local-dir: ./dist/
-          server-dir: /apuestas/
+          server-dir: /public_html/apuestas/
           dangerous-clean-slate: true
