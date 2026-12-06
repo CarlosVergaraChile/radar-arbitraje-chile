@@ -17,7 +17,6 @@ def consultar_cuotas():
     if not API_KEY:
         return
 
-    # Endpoint 'upcoming': escanea TODOS los deportes activos en 1 sola petición (ahorra 80% de créditos)
     url = "https://the-odds-api.com"
     params = {
         "apiKey": API_KEY,
@@ -29,10 +28,7 @@ def consultar_cuotas():
     try:
         resp = requests.get(url, params=params, timeout=20)
         creditos_restantes = resp.headers.get("x-requests-remaining", "N/A")
-        if resp.status_code != 200:
-            eventos = []
-        else:
-            eventos = resp.json()
+        eventos = resp.json() if resp.status_code == 200 else []
     except Exception:
         eventos = []
 
@@ -59,7 +55,6 @@ def consultar_cuotas():
 
         inv_sum = sum(1.0 / v["cuota"] for v in mejores.values())
 
-        # 1. SUREBETS PURAS (Rentabilidad garantizada > 0%)
         if inv_sum < 0.996:
             roi = ((1.0 / inv_sum) - 1.0) * 100
             detalles = []
@@ -88,8 +83,7 @@ def consultar_cuotas():
                     "apuestas": detalles
                 })
 
-        # 2. MATCHED BETTING (Mejores cruces de 2 o 3 vías con pérdida mínima < 3.5% para liberar bonos)
-        elif inv_sum <= 1.035:
+        elif inv_sum <= 1.045:
             detalles = []
             total_real = 0
             for resultado, info in mejores.items():
@@ -115,7 +109,7 @@ def consultar_cuotas():
                 "apuestas": detalles
             })
 
-    matched_top = sorted(matched, key=lambda x: x["rentabilidad_pct"], reverse=True)[:10]
+    matched_top = sorted(matched, key=lambda x: x["rentabilidad_pct"], reverse=True)[:15]
     todas = sorted(surebets, key=lambda x: x["rentabilidad_pct"], reverse=True) + matched_top
 
     tz_chile = timezone(timedelta(hours=-3))
