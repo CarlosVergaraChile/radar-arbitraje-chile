@@ -99,7 +99,7 @@
       if (!key) { $("log").textContent = "ERROR: Pega tu API Key primero."; return; }
       $("log").textContent = "Consultando The Odds API...";
       try {
-        const r = await fetch("https://the-odds-api.com" + encodeURIComponent(key) + "&regions=eu,uk,us&markets=h2h&oddsFormat=decimal");
+        const r = await fetch("proxy.php?key=" + encodeURIComponent(key));
         const rem = r.headers.get("x-requests-remaining") || "N/A";
         if (!r.ok) {
           $("log").textContent = "ERROR HTTP " + r.status + ": " + (await r.text());
