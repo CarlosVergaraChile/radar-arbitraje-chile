@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Radar Arbitraje Chile [v4.0]</title>
+  <title>Radar Arbitraje Chile [v4.1]</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
     .box { max-width: 920px; margin: 0 auto; }
@@ -40,7 +40,7 @@
   <div class="box">
     <div class="top">
       <div>
-        <h2 style="margin:0;color:#38bdf8;">Radar Arbitraje Chile <small style="color:#34d399;">[v4.0]</small></h2>
+        <h2 style="margin:0;color:#38bdf8;">Radar Arbitraje Chile <small style="color:#34d399;">[v4.1]</small></h2>
         <small id="st" style="color:#94a3b8;">Listo para escanear</small>
       </div>
       <button id="btn-scan" class="btn" type="button">Escanear Ahora</button>
@@ -53,7 +53,7 @@
     </div>
 
     <div id="out"></div>
-    <div id="log" class="log">Monitor [v4.0]: iniciando...</div>
+    <div id="log" class="log">Monitor [v4.1]: iniciando...</div>
   </div>
 
   <script>
@@ -244,6 +244,15 @@
     }
 
     /* ---------- vista ---------- */
+    // Una oportunidad solo es "CONFIRMADA" cuando el usuario escribió la cuota real de TODAS las patas.
+    function etiqueta(r) {
+      const t = TAG[r.tipo];
+      if (r.tipo === "SUREBET" || r.tipo === "BONO") {
+        return r.confirmada ? [t[0] + " · CONFIRMADA", t[1]] : [t[0] + " · SIN CONFIRMAR", "#fbbf24"];
+      }
+      return t;
+    }
+
     function cardHTML(o) {
       const ov = estado[o.id] || {};
       const legs = o.patas.map((p, i) => `
@@ -276,9 +285,9 @@
       if (!el) return;
       const r = resolver(o);
       const q = f => el.querySelector('[data-f="' + f + '"]');
-      const tag = q("tag");
-      tag.textContent = TAG[r.tipo][0];
-      tag.style.color = TAG[r.tipo][1];
+      const tag = q("tag"), et = etiqueta(r);
+      tag.textContent = et[0];
+      tag.style.color = et[1];
       q("pct").textContent = r.ok
         ? "(" + (r.pct >= 0 ? "+" : "") + r.pct.toFixed(2) + "% neto · teórico " + r.roiTeo.toFixed(2) + "%)"
         : "(teórico " + r.roiTeo.toFixed(2) + "%)";
@@ -444,7 +453,7 @@
       M.error = "";
       const lineas = o.patas.map((p, i) => (i + 1) + ") " + p.res + " → " + r.casas[i] + " · cuota " + r.cuotas[i] + " · " + clp(r.montos[i]) + " CLP");
       const txt = [
-        TAG[r.tipo][0] + " " + (r.pct >= 0 ? "+" : "") + r.pct.toFixed(2) + "% · " + o.dep,
+        etiqueta(r)[0] + " " + (r.pct >= 0 ? "+" : "") + r.pct.toFixed(2) + "% · " + o.dep,
         o.ev + (o.ini ? " (" + fechaCorta(o.ini) + ")" : ""),
         ...lineas,
         "Inversión " + clp(r.total) + " CLP · Retorno mínimo " + clp(r.retMin) + " CLP · Neto " + clp(r.neto) + " CLP",
@@ -490,9 +499,10 @@
     });
 
     /* ---------- inicio ---------- */
+    // Sin escaneo automático al abrir: cada escaneo con la caché vencida gasta 3 créditos de The Odds API.
+    M.accion = 'Listo. Pulsa "Escanear Ahora": un escaneo nuevo cuesta 3 créditos (la caché de 10 min evita repetirlos).';
     draw();
     pintar();
-    escanear();   // la clave vive en el servidor y la caché de proxy.php evita gastar créditos de más
   })();
   </script>
 </body>
