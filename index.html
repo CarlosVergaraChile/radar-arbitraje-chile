@@ -138,7 +138,7 @@
       const status = document.getElementById("status");
       mostrar("hora-diagnostico", new Date().toLocaleTimeString("es-CL"));
       try {
-        const res = await fetch("https://githubusercontent.com" + Date.now(), { cache: "no-store" });
+        const res = await fetch("oportunidades.json?t=" + Date.now(), { cache: "no-store" });
         mostrar("http-diagnostico", `${res.status} ${res.statusText}`);
         const data = await res.json();
         datosGlobales = data.oportunidades || [];
