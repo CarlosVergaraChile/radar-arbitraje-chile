@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Radar Arbitraje Chile · Automático</title>
+  <title>Radar Arbitraje Chile · v2.1</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
     .container { max-width: 960px; margin: 0 auto; }
@@ -27,13 +27,15 @@
     .btn { background: #0284c7; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
     .btn-go { background: #10b981; color: #064e3b; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 0.95rem; }
     .btn-go:hover { background: #34d399; }
+    .detector { background: #020617; border: 1px dashed #475569; border-radius: 8px; padding: 12px; margin-top: 24px; font-family: monospace; font-size: 0.8rem; color: #cbd5e1; }
+    .detector-title { color: #fbbf24; font-weight: bold; margin-bottom: 6px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Radar Arbitraje Chile · Ordenado por Rentabilidad</h1>
+        <h1>Radar Arbitraje Chile · Ordenado por Rentabilidad <span style="font-size:0.75rem;color:#34d399;">[v2.1]</span></h1>
         <div class="meta" id="status">Sincronizando cuotas en vivo...</div>
       </div>
       <button class="btn" onclick="cargar()">Actualizar Radar</button>
@@ -52,10 +54,20 @@
     </div>
 
     <div id="lista"></div>
+
+    <div class="detector">
+      <div class="detector-title">🔍 DETECTOR DE DESPLIEGUE Y CACHÉ EN VIVO</div>
+      <div id="log-detector">Iniciando diagnóstico...</div>
+    </div>
   </div>
 
   <script>
     let datosGlobales = [];
+
+    function logDiag(msg) {
+      const box = document.getElementById("log-detector");
+      box.innerHTML += `<div>• ${msg}</div>`;
+    }
 
     function r500(v) { return Math.max(500, Math.round(v / 500) * 500); }
 
@@ -67,7 +79,7 @@
 
     function cargarSaldos() {
       if (localStorage.getItem("saldo_betano")) document.getElementById("saldo-betano").value = localStorage.getItem("saldo_betano");
-      if (localStorage.getItem("saldo_betjam")) document.getElementById("saldo_betjam").value = localStorage.getItem("saldo_betjam");
+      if (localStorage.getItem("saldo_betjam")) document.getElementById("saldo-betjam").value = localStorage.getItem("saldo_betjam");
     }
 
     function ejecutarGo(evento, deporte, montoA, montoB) {
@@ -99,7 +111,7 @@
       document.getElementById("viabilidad-msg").innerHTML = `Capital viable actual: <strong style="color:#34d399;">$${capitalViable.toLocaleString("es-CL")} CLP</strong> ($${topePorLado.toLocaleString("es-CL")} máx. por casa)`;
 
       if (!datosGlobales || datosGlobales.length === 0) {
-        lista.innerHTML = `<div class="card">No se encontraron eventos activos en The Odds API en este barrido.</div>`;
+        lista.innerHTML = `<div class="card">No se encontraron eventos activos en este barrido (0 oportunidades en el JSON).</div>`;
         return;
       }
 
@@ -142,13 +154,20 @@
 
     async function cargar() {
       const status = document.getElementById("status");
+      document.getElementById("log-detector").innerHTML = "";
+      logDiag(`Versión HTML cargada: v2.1 (Hora local navegador: ${new Date().toLocaleTimeString("es-CL")})`);
       try {
-       const res = await fetch("https://githubusercontent.com" + Date.now(), { cache: "no-store" });
+        const urlJson = "oportunidades.json?nocache=" + Date.now();
+        logDiag(`Consultando archivo: ${urlJson}`);
+        const res = await fetch(urlJson, { cache: "no-store" });
+        logDiag(`Respuesta HTTP Hostinger: ${res.status} ${res.statusText} | Caché servidor: ${res.headers.get("x-litespeed-cache") || "ninguna"}`);
         const data = await res.json();
         datosGlobales = data.oportunidades || [];
+        logDiag(`Fecha interna del JSON: ${data.actualizado_chile} | Eventos encontrados: ${datosGlobales.length} | Créditos API: ${data.creditos_api_restantes}`);
         status.textContent = `Último barrido (Chile): ${data.actualizado_chile} · Créditos API: ${data.creditos_api_restantes || 'N/A'}`;
         renderizar();
       } catch (e) {
+        logDiag(`ERROR leyendo JSON: ${e.message}`);
         status.textContent = "Error leyendo oportunidades.json";
         renderizar();
       }
