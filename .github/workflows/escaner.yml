@@ -41,10 +41,12 @@ jobs:
           cp index.html dist/
           cp oportunidades.json dist/
           cat << 'EOF' > dist/.htaccess
+          <IfModule LiteSpeed>
+            CacheDisable public /
+            CacheDisable private /
+          </IfModule>
           <IfModule mod_headers.c>
             Header set Cache-Control "no-cache, no-store, must-revalidate"
-            Header set Pragma "no-cache"
-            Header set Expires 0
           </IfModule>
           EOF
 
@@ -56,3 +58,4 @@ jobs:
           password: ${{ secrets.HOSTINGER_FTP_PASS }}
           local-dir: ./dist/
           server-dir: /apuestas/
+          dangerous-clean-slate: true
