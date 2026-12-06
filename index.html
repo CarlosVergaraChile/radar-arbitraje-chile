@@ -4,70 +4,101 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Radar Arbitraje Chile · $90.000 CLP</title>
+  <title>Radar Arbitraje Global · Chile CLP</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
-    .container { max-width: 900px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #334155; padding-bottom: 15px; margin-bottom: 20px; }
-    h1 { font-size: 1.4rem; margin: 0; color: #38bdf8; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #334155; padding-bottom: 14px; margin-bottom: 18px; }
+    h1 { font-size: 1.35rem; margin: 0; color: #38bdf8; }
     .meta { font-size: 0.85rem; color: #94a3b8; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .calc-box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .calc-box input { background: #0f172a; border: 1px solid #475569; color: white; padding: 8px; border-radius: 6px; width: 110px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: bold; }
     .surebet { background: #065f46; color: #6ee7b7; }
     .matched { background: #1e40af; color: #93c5fd; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .sport-tag { background: #334155; color: #e2e8f0; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; margin-left: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
     .leg { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #1e293b; }
-    .amount { font-size: 1.2rem; font-weight: bold; color: #34d399; }
-    .empty { text-align: center; padding: 40px; color: #94a3b8; background: #1e293b; border-radius: 10px; }
+    .amount { font-size: 1.15rem; font-weight: bold; color: #34d399; margin-top: 4px; }
+    .btn { background: #0284c7; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Radar Arbitraje Deportivo Chile</h1>
-        <div class="meta" id="status">Cargando oportunidades...</div>
+        <h1>Radar Arbitraje Global · Chile</h1>
+        <div class="meta" id="status">Cargando cuotas...</div>
       </div>
-      <button onclick="cargar()" style="background:#0284c7;color:white;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;">Actualizar</button>
+      <button class="btn" onclick="cargar()">Actualizar</button>
     </header>
+
+    <div class="calc-box">
+      <strong style="color:#38bdf8;font-size:0.9rem;">Calculadora Rápida CLP:</strong>
+      <input type="number" id="cap" value="90000" step="1000" placeholder="Capital CLP" oninput="calcularManual()" />
+      <input type="number" id="c1" value="2.10" step="0.01" placeholder="Cuota A" oninput="calcularManual()" />
+      <input type="number" id="c2" value="2.05" step="0.01" placeholder="Cuota B" oninput="calcularManual()" />
+      <span id="res-manual" class="meta" style="color:#e2e8f0;"></span>
+    </div>
+
     <div id="lista"></div>
   </div>
+
   <script>
+    function r500(v) { return Math.max(500, Math.round(v / 500) * 500); }
+
+    function calcularManual() {
+      const cap = parseFloat(document.getElementById("cap").value) || 0;
+      const c1 = parseFloat(document.getElementById("c1").value) || 0;
+      const c2 = parseFloat(document.getElementById("c2").value) || 0;
+      const out = document.getElementById("res-manual");
+      if (cap <= 0 || c1 <= 1 || c2 <= 1) { out.textContent = ""; return; }
+      const inv = (1 / c1) + (1 / c2);
+      const s1 = r500((cap * (1 / c1)) / inv);
+      const s2 = r500((cap * (1 / c2)) / inv);
+      const net = Math.min(Math.round(s1 * c1), Math.round(s2 * c2)) - (s1 + s2);
+      out.innerHTML = `Casa A: <strong>$${s1.toLocaleString("es-CL")}</strong> | Casa B: <strong>$${s2.toLocaleString("es-CL")}</strong> → Neto: <strong style="color:${net >= 0 ? '#34d399' : '#fbbf24'}">$${net.toLocaleString("es-CL")} CLP</strong>`;
+    }
+
     async function cargar() {
       const lista = document.getElementById("lista");
       const status = document.getElementById("status");
       try {
         const res = await fetch("oportunidades.json?t=" + Date.now());
         const data = await res.json();
-        status.textContent = `Último escaneo (Chile): ${data.actualizado_chile} · Capital base: $${data.presupuesto_base_clp.toLocaleString("es-CL")} CLP`;
+        status.textContent = `Actualizado (Chile): ${data.actualizado_chile} · Créditos API restantes: ${data.creditos_api_restantes || 'N/A'} · Base: $${data.presupuesto_base_clp.toLocaleString("es-CL")} CLP`;
         if (!data.oportunidades || data.oportunidades.length === 0) {
-          lista.innerHTML = `<div class="empty">No hay Surebets o cruces óptimos activos en este momento. El radar vuelve a escanear automáticamente cada 2 horas.</div>`;
+          lista.innerHTML = `<div class="card">No se encontraron cruces bajo 3.5% de margen en este barrido. Vuelve a intentar en el próximo ciclo.</div>`;
           return;
         }
         lista.innerHTML = data.oportunidades.map(op => `
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="badge ${op.tipo === 'SUREBET' ? 'surebet' : 'matched'}">${op.tipo} · ${op.rentabilidad_pct}%</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <div>
+                <span class="badge ${op.tipo === 'SUREBET' ? 'surebet' : 'matched'}">${op.tipo === 'SUREBET' ? 'SUREBET SEGURA' : 'CRUCE BONO'} · ${op.rentabilidad_pct}%</span>
+                <span class="sport-tag">${op.deporte}</span>
+              </div>
               <span class="meta">${new Date(op.fecha_utc).toLocaleString("es-CL")}</span>
             </div>
             <h3 style="margin:10px 0 4px 0;">${op.evento}</h3>
-            <div class="meta">Inversión total: $${op.inversion_clp.toLocaleString("es-CL")} CLP · Resultado neto estimado: <strong>$${op.ganancia_neta_clp.toLocaleString("es-CL")} CLP</strong></div>
+            <div class="meta">Inversión redondeada: $${op.inversion_clp.toLocaleString("es-CL")} CLP · Diferencia neta: <strong style="color:${op.ganancia_neta_clp >= 0 ? '#34d399' : '#fbbf24'}">$${op.ganancia_neta_clp.toLocaleString("es-CL")} CLP</strong></div>
             <div class="grid">
               ${op.apuestas.map(a => `
                 <div class="leg">
                   <div style="font-weight:bold;color:#e2e8f0;">${a.casa}</div>
-                  <div class="meta">Selección: ${a.resultado} (Cuota <strong>${a.cuota}</strong>)</div>
-                  <div class="amount">Apostar: $${a.apuesta_clp.toLocaleString("es-CL")} CLP</div>
+                  <div class="meta">${a.resultado} · Cuota <strong>${a.cuota}</strong></div>
+                  <div class="amount">$${a.apuesta_clp.toLocaleString("es-CL")} CLP</div>
                 </div>
               `).join("")}
             </div>
           </div>
         `).join("");
       } catch (e) {
-        status.textContent = "Esperando primera ejecución del escáner...";
-        lista.innerHTML = `<div class="empty">Aún no se ha generado el primer reporte de cuotas. Ejecuta el workflow en GitHub Actions para iniciar.</div>`;
+        status.textContent = "Sin datos aún.";
       }
     }
+    calcularManual();
     cargar();
   </script>
 </body>
