@@ -13,24 +13,31 @@ def consultar_cuotas():
     surebets = []
     matched = []
     creditos_restantes = "N/A"
+    diagnostico_api = "OK"
     
     if not API_KEY:
-        return
-
-    url = "https://the-odds-api.com"
-    params = {
-        "apiKey": API_KEY,
-        "regions": "eu,uk",
-        "markets": "h2h",
-        "oddsFormat": "decimal"
-    }
-    
-    try:
-        resp = requests.get(url, params=params, timeout=20)
-        creditos_restantes = resp.headers.get("x-requests-remaining", "N/A")
-        eventos = resp.json() if resp.status_code == 200 else []
-    except Exception:
+        diagnostico_api = "ERROR: Secreto ODDS_API_KEY vacio o no configurado en este repo"
         eventos = []
+    else:
+        url = "https://the-odds-api.com"
+        params = {
+            "apiKey": API_KEY.strip(),
+            "regions": "eu,uk",
+            "markets": "h2h",
+            "oddsFormat": "decimal"
+        }
+        try:
+            resp = requests.get(url, params=params, timeout=20)
+            creditos_restantes = resp.headers.get("x-requests-remaining", "N/A")
+            if resp.status_code != 200:
+                diagnostico_api = f"HTTP {resp.status_code}: {resp.text[:120]}"
+                eventos = []
+            else:
+                eventos = resp.json()
+                diagnostico_api = f"HTTP 200 · {len(eventos)} partidos recibidos"
+        except Exception as e:
+            diagnostico_api = f"Excepcion: {str(e)[:120]}"
+            eventos = []
 
     for ev in eventos:
         deporte = ev.get("sport_title", ev.get("sport_key", "Deporte"))
@@ -65,6 +72,7 @@ def consultar_cuotas():
                 detalles.append({
                     "resultado": resultado,
                     "casa": info["casa"],
+                    "cuota": info["casa"],
                     "cuota": info["cuota"],
                     "apuesta_clp": stake,
                     "retorno_clp": int(stake * info["cuota"])
@@ -83,7 +91,7 @@ def consultar_cuotas():
                     "apuestas": detalles
                 })
 
-        elif inv_sum <= 1.08:
+        elif inv_sum <= 1.12:
             detalles = []
             total_real = 0
             for resultado, info in mejores.items():
@@ -115,7 +123,7 @@ def consultar_cuotas():
     tz_chile = timezone(timedelta(hours=-3))
     salida = {
         "actualizado_chile": datetime.now(tz_chile).strftime("%Y-%m-%d %H:%M:%S"),
-        "creditos_api_restantes": creditos_restantes,
+        "creditos_api_restantes": f"{creditos_restantes} | {diagnostico_api}",
         "presupuesto_base_clp": PRESUPUESTO_CLP,
         "total_oportunidades": len(todas),
         "oportunidades": todas
