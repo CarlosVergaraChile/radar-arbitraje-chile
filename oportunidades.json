@@ -1,50 +1,24 @@
 {
-  "actualizado_chile": "2026-12-06 08:59:23",
-  "creditos_api_restantes": "496 | OK · 2 ligas · 15 partidos",
+  "actualizado_chile": "2026-12-06 09:20:07",
+  "creditos_api_restantes": "489 | OK · 2 ligas · 15 partidos",
   "presupuesto_base_clp": 10000,
   "total_oportunidades": 15,
   "oportunidades": [
-    {
-      "id": "98ce6561f79a35dda6053e2004aa78fc",
-      "deporte": "NBA",
-      "evento": "Utah Jazz vs Milwaukee Bucks",
-      "fecha_utc": "2026-12-06T22:10:00Z",
-      "rentabilidad_pct": 0.63,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": -320,
-      "apuestas": [
-        {
-          "resultado": "Milwaukee Bucks",
-          "casa": "BetOnline.ag",
-          "cuota": 2.35,
-          "apuesta_clp": 4500,
-          "retorno_clp": 10575
-        },
-        {
-          "resultado": "Utah Jazz",
-          "casa": "Betfair",
-          "cuota": 1.76,
-          "apuesta_clp": 5500,
-          "retorno_clp": 9680
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
     {
       "id": "a0f9e8fe2bf16915a30b5f5033b2a519",
       "deporte": "NBA",
       "evento": "Cleveland Cavaliers vs Orlando Magic",
       "fecha_utc": "2026-12-06T23:10:00Z",
-      "rentabilidad_pct": 0.3,
+      "rentabilidad_pct": 0.58,
       "inversion_clp": 10000,
       "ganancia_neta_clp": -325,
       "apuestas": [
         {
           "resultado": "Cleveland Cavaliers",
           "casa": "Betfair",
-          "cuota": 1.88,
+          "cuota": 1.89,
           "apuesta_clp": 5500,
-          "retorno_clp": 10340
+          "retorno_clp": 10395
         },
         {
           "resultado": "Orlando Magic",
@@ -52,6 +26,32 @@
           "cuota": 2.15,
           "apuesta_clp": 4500,
           "retorno_clp": 9675
+        }
+      ],
+      "tipo": "MATCHED_BETTING"
+    },
+    {
+      "id": "98ce6561f79a35dda6053e2004aa78fc",
+      "deporte": "NBA",
+      "evento": "Utah Jazz vs Milwaukee Bucks",
+      "fecha_utc": "2026-12-06T22:10:00Z",
+      "rentabilidad_pct": 0.0,
+      "inversion_clp": 10000,
+      "ganancia_neta_clp": -520,
+      "apuestas": [
+        {
+          "resultado": "Milwaukee Bucks",
+          "casa": "1xBet",
+          "cuota": 2.37,
+          "apuesta_clp": 4000,
+          "retorno_clp": 9480
+        },
+        {
+          "resultado": "Utah Jazz",
+          "casa": "Betfair",
+          "cuota": 1.73,
+          "apuesta_clp": 6000,
+          "retorno_clp": 10380
         }
       ],
       "tipo": "MATCHED_BETTING"
@@ -83,27 +83,27 @@
       "tipo": "MATCHED_BETTING"
     },
     {
-      "id": "882987ed4060bb57d0b0e2304d93d5fd",
+      "id": "c7bd9abc529347daa96b4268f0fa8c77",
       "deporte": "NBA",
-      "evento": "New York Knicks vs Washington Wizards",
-      "fecha_utc": "2026-12-06T23:10:00Z",
-      "rentabilidad_pct": -0.64,
+      "evento": "Denver Nuggets vs Sacramento Kings",
+      "fecha_utc": "2026-12-07T02:10:00Z",
+      "rentabilidad_pct": -0.4,
       "inversion_clp": 10000,
-      "ganancia_neta_clp": -80,
+      "ganancia_neta_clp": -1600,
       "apuestas": [
         {
-          "resultado": "New York Knicks",
-          "casa": "Betfair",
-          "cuota": 1.24,
-          "apuesta_clp": 8000,
-          "retorno_clp": 9920
+          "resultado": "Denver Nuggets",
+          "casa": "Betfair Sportsbook",
+          "cuota": 1.13,
+          "apuesta_clp": 9000,
+          "retorno_clp": 10169
         },
         {
-          "resultado": "Washington Wizards",
-          "casa": "Betfair",
-          "cuota": 5.0,
-          "apuesta_clp": 2000,
-          "retorno_clp": 10000
+          "resultado": "Sacramento Kings",
+          "casa": "Smarkets",
+          "cuota": 8.4,
+          "apuesta_clp": 1000,
+          "retorno_clp": 8400
         }
       ],
       "tipo": "MATCHED_BETTING"
@@ -161,27 +161,27 @@
       "tipo": "MATCHED_BETTING"
     },
     {
-      "id": "c7bd9abc529347daa96b4268f0fa8c77",
+      "id": "882987ed4060bb57d0b0e2304d93d5fd",
       "deporte": "NBA",
-      "evento": "Denver Nuggets vs Sacramento Kings",
-      "fecha_utc": "2026-12-07T02:10:00Z",
-      "rentabilidad_pct": -0.99,
+      "evento": "New York Knicks vs Washington Wizards",
+      "fecha_utc": "2026-12-06T23:10:00Z",
+      "rentabilidad_pct": -1.28,
       "inversion_clp": 10000,
-      "ganancia_neta_clp": -2000,
+      "ganancia_neta_clp": -160,
       "apuestas": [
         {
-          "resultado": "Denver Nuggets",
-          "casa": "Smarkets",
-          "cuota": 1.13,
-          "apuesta_clp": 9000,
-          "retorno_clp": 10169
+          "resultado": "New York Knicks",
+          "casa": "Betfair",
+          "cuota": 1.23,
+          "apuesta_clp": 8000,
+          "retorno_clp": 9840
         },
         {
-          "resultado": "Sacramento Kings",
-          "casa": "Smarkets",
-          "cuota": 8.0,
-          "apuesta_clp": 1000,
-          "retorno_clp": 8000
+          "resultado": "Washington Wizards",
+          "casa": "Betfair",
+          "cuota": 5.0,
+          "apuesta_clp": 2000,
+          "retorno_clp": 10000
         }
       ],
       "tipo": "MATCHED_BETTING"
@@ -217,16 +217,16 @@
       "deporte": "NBA",
       "evento": "Memphis Grizzlies vs San Antonio Spurs",
       "fecha_utc": "2026-12-09T02:40:00Z",
-      "rentabilidad_pct": -2.97,
+      "rentabilidad_pct": -3.37,
       "inversion_clp": 10000,
       "ganancia_neta_clp": -550,
       "apuestas": [
         {
           "resultado": "Memphis Grizzlies",
           "casa": "Smarkets",
-          "cuota": 3.45,
+          "cuota": 3.4,
           "apuesta_clp": 3000,
-          "retorno_clp": 10350
+          "retorno_clp": 10200
         },
         {
           "resultado": "San Antonio Spurs",
