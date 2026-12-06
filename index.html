@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Radar Arbitraje Global · Chile CLP</title>
+  <title>Radar Arbitraje Chile · Ejecución Rápida</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
     .container { max-width: 960px; margin: 0 auto; }
     header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #334155; padding-bottom: 14px; margin-bottom: 18px; }
     h1 { font-size: 1.35rem; margin: 0; color: #38bdf8; }
     .meta { font-size: 0.85rem; color: #94a3b8; }
-    .calc-box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .calc-box input { background: #0f172a; border: 1px solid #475569; color: white; padding: 8px; border-radius: 6px; width: 110px; }
+    .wallet-bar { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+    .wallet-item { display: flex; align-items: center; gap: 8px; }
+    .wallet-item input { background: #0f172a; border: 1px solid #475569; color: #34d399; font-weight: bold; padding: 8px; border-radius: 6px; width: 100px; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: bold; }
     .surebet { background: #065f46; color: #6ee7b7; }
     .matched { background: #1e40af; color: #93c5fd; }
@@ -22,83 +24,126 @@
     .leg { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #1e293b; }
     .amount { font-size: 1.15rem; font-weight: bold; color: #34d399; margin-top: 4px; }
     .btn { background: #0284c7; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .btn-go { background: #10b981; color: #064e3b; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.5px; }
+    .btn-go:hover { background: #34d399; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Radar Arbitraje Global · Chile</h1>
-        <div class="meta" id="status">Cargando cuotas...</div>
+        <h1>Radar Arbitraje Chile · Ordenado por Rentabilidad</h1>
+        <div class="meta" id="status">Sincronizando oportunidades...</div>
       </div>
-      <button class="btn" onclick="cargar()">Actualizar</button>
+      <button class="btn" onclick="cargar()">Actualizar Radar</button>
     </header>
 
-    <div class="calc-box">
-      <strong style="color:#38bdf8;font-size:0.9rem;">Calculadora Rápida CLP:</strong>
-      <input type="number" id="cap" value="90000" step="1000" placeholder="Capital CLP" oninput="calcularManual()" />
-      <input type="number" id="c1" value="2.10" step="0.01" placeholder="Cuota A" oninput="calcularManual()" />
-      <input type="number" id="c2" value="2.05" step="0.01" placeholder="Cuota B" oninput="calcularManual()" />
-      <span id="res-manual" class="meta" style="color:#e2e8f0;"></span>
+    <div class="wallet-bar">
+      <div class="wallet-item">
+        <span style="color:#f97316;font-weight:bold;">Saldo Betano:</span>
+        <input type="number" id="saldo-betano" value="5000" step="500" onchange="guardarSaldos()" />
+      </div>
+      <div class="wallet-item">
+        <span style="color:#a855f7;font-weight:bold;">Saldo BetJam:</span>
+        <input type="number" id="saldo-betjam" value="5000" step="500" onchange="guardarSaldos()" />
+      </div>
+      <div class="meta" id="viabilidad-msg">Operando con tope viable de $5.000 CLP por lado</div>
     </div>
 
     <div id="lista"></div>
   </div>
 
   <script>
+    let datosGlobales = [];
+
     function r500(v) { return Math.max(500, Math.round(v / 500) * 500); }
 
-    function calcularManual() {
-      const cap = parseFloat(document.getElementById("cap").value) || 0;
-      const c1 = parseFloat(document.getElementById("c1").value) || 0;
-      const c2 = parseFloat(document.getElementById("c2").value) || 0;
-      const out = document.getElementById("res-manual");
-      if (cap <= 0 || c1 <= 1 || c2 <= 1) { out.textContent = ""; return; }
-      const inv = (1 / c1) + (1 / c2);
-      const s1 = r500((cap * (1 / c1)) / inv);
-      const s2 = r500((cap * (1 / c2)) / inv);
-      const net = Math.min(Math.round(s1 * c1), Math.round(s2 * c2)) - (s1 + s2);
-      out.innerHTML = `Casa A: <strong>$${s1.toLocaleString("es-CL")}</strong> | Casa B: <strong>$${s2.toLocaleString("es-CL")}</strong> → Neto: <strong style="color:${net >= 0 ? '#34d399' : '#fbbf24'}">$${net.toLocaleString("es-CL")} CLP</strong>`;
+    function guardarSaldos() {
+      const b = document.getElementById("saldo-betano").value;
+      const j = document.getElementById("saldo-betjam").value;
+      localStorage.setItem("saldo_betano", b);
+      localStorage.setItem("saldo_betjam", j);
+      renderizar();
     }
 
-    async function cargar() {
+    function cargarSaldos() {
+      if (localStorage.getItem("saldo_betano")) document.getElementById("saldo-betano").value = localStorage.getItem("saldo_betano");
+      if (localStorage.getItem("saldo_betjam")) document.getElementById("saldo-betjam").value = localStorage.getItem("saldo_betjam");
+    }
+
+    function ejecutarGo(evento, montoA, montoB) {
+      navigator.clipboard?.writeText(`Evento: ${evento} | Apostar $${montoA} CLP en Betano y $${montoB} CLP en BetJam`);
+      window.open("https://betanosports.com", "_blank");
+      window.open("https://betjam.com", "_blank");
+    }
+
+    function renderizar() {
       const lista = document.getElementById("lista");
-      const status = document.getElementById("status");
-      try {
-        const res = await fetch("oportunidades.json?t=" + Date.now());
-        const data = await res.json();
-        status.textContent = `Actualizado (Chile): ${data.actualizado_chile} · Créditos API restantes: ${data.creditos_api_restantes || 'N/A'} · Base: $${data.presupuesto_base_clp.toLocaleString("es-CL")} CLP`;
-        if (!data.oportunidades || data.oportunidades.length === 0) {
-          lista.innerHTML = `<div class="card">No se encontraron cruces bajo 3.5% de margen en este barrido. Vuelve a intentar en el próximo ciclo.</div>`;
-          return;
-        }
-        lista.innerHTML = data.oportunidades.map(op => `
+      const sBetano = parseFloat(document.getElementById("saldo-betano").value) || 0;
+      const sBetjam = parseFloat(document.getElementById("saldo-betjam").value) || 0;
+      const topePorLado = Math.min(sBetano, sBetjam);
+      const capitalViable = topePorLado * 2;
+
+      document.getElementById("viabilidad-msg").innerHTML = `Capital viable actual: <strong style="color:#34d399;">$${capitalViable.toLocaleString("es-CL")} CLP</strong> ($${topePorLado.toLocaleString("es-CL")} máx. por casa)`;
+
+      if (!datosGlobales || datosGlobales.length === 0) {
+        lista.innerHTML = `<div class="card">No hay oportunidades cargadas aún. Ejecuta el workflow en GitHub Actions para llenar el radar.</div>`;
+        return;
+      }
+
+      // Ordenar siempre por mayor rentabilidad primero
+      const ordenadas = [...datosGlobales].sort((a, b) => b.rentabilidad_pct - a.rentabilidad_pct);
+
+      lista.innerHTML = ordenadas.map(op => {
+        const factor = capitalViable / 90000;
+        const apuestasAjustadas = op.apuestas.map(a => {
+          const m = r500(a.apuesta_clp * factor);
+          return { ...a, monto_viable: m, retorno_viable: Math.round(m * a.cuota) };
+        });
+        const invTotal = apuestasAjustadas.reduce((acc, x) => acc + x.monto_viable, 0);
+        const minRet = Math.min(...apuestasAjustadas.map(x => x.retorno_viable));
+        const netoViable = minRet - invTotal;
+
+        return `
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <div class="card-header">
               <div>
                 <span class="badge ${op.tipo === 'SUREBET' ? 'surebet' : 'matched'}">${op.tipo === 'SUREBET' ? 'SUREBET SEGURA' : 'CRUCE BONO'} · ${op.rentabilidad_pct}%</span>
                 <span class="sport-tag">${op.deporte}</span>
               </div>
-              <span class="meta">${new Date(op.fecha_utc).toLocaleString("es-CL")}</span>
+              <button class="btn-go" onclick="ejecutarGo('${op.evento}', ${apuestasAjustadas[0]?.monto_viable || 5000}, ${apuestasAjustadas[1]?.monto_viable || 5000})">¡GO! Apostar</button>
             </div>
             <h3 style="margin:10px 0 4px 0;">${op.evento}</h3>
-            <div class="meta">Inversión redondeada: $${op.inversion_clp.toLocaleString("es-CL")} CLP · Diferencia neta: <strong style="color:${op.ganancia_neta_clp >= 0 ? '#34d399' : '#fbbf24'}">$${op.ganancia_neta_clp.toLocaleString("es-CL")} CLP</strong></div>
+            <div class="meta">Fecha: ${new Date(op.fecha_utc).toLocaleString("es-CL")} · Inversión viable: <strong>$${invTotal.toLocaleString("es-CL")} CLP</strong> · Resultado neto: <strong style="color:${netoViable >= 0 ? '#34d399' : '#fbbf24'}">$${netoViable.toLocaleString("es-CL")} CLP</strong></div>
             <div class="grid">
-              ${op.apuestas.map(a => `
+              ${apuestasAjustadas.map(a => `
                 <div class="leg">
                   <div style="font-weight:bold;color:#e2e8f0;">${a.casa}</div>
                   <div class="meta">${a.resultado} · Cuota <strong>${a.cuota}</strong></div>
-                  <div class="amount">$${a.apuesta_clp.toLocaleString("es-CL")} CLP</div>
+                  <div class="amount">$${a.monto_viable.toLocaleString("es-CL")} CLP</div>
                 </div>
               `).join("")}
             </div>
           </div>
-        `).join("");
+        `;
+      }).join("");
+    }
+
+    async function cargar() {
+      const status = document.getElementById("status");
+      try {
+        const res = await fetch("oportunidades.json?t=" + Date.now());
+        const data = await res.json();
+        datosGlobales = data.oportunidades || [];
+        status.textContent = `Último barrido (Chile): ${data.actualizado_chile} · Créditos API: ${data.creditos_api_restantes || 'N/A'}`;
+        renderizar();
       } catch (e) {
-        status.textContent = "Sin datos aún.";
+        status.textContent = "Esperando ejecución del escáner en GitHub...";
+        renderizar();
       }
     }
-    calcularManual();
+
+    cargarSaldos();
     cargar();
   </script>
 </body>
