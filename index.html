@@ -3,144 +3,497 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Radar Arbitraje Chile [v3.1]</title>
+  <title>Radar Arbitraje Chile [v4.0]</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
     .box { max-width: 920px; margin: 0 auto; }
     .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 16px; }
     .bar { background: #1e293b; padding: 12px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
-    input { background: #0f172a; border: 1px solid #475569; color: #34d399; padding: 8px; border-radius: 6px; font-weight: bold; }
+    input, select { background: #0f172a; border: 1px solid #475569; color: #34d399; padding: 8px; border-radius: 6px; font-weight: bold; }
+    select { color: #cbd5e1; padding: 8px 4px; }
     .btn { background: #0284c7; color: #fff; border: 0; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .btn:disabled { opacity: .6; cursor: wait; }
     .go { background: #10b981; color: #064e3b; border: 0; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 800; }
+    .go:disabled { opacity: .35; cursor: not-allowed; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+    .rowh { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card h3 { margin: 8px 0 4px; }
+    .sum { color: #94a3b8; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 10px; }
     .leg { background: #0f172a; padding: 10px; border-radius: 6px; }
-    .log { background: #020617; border: 1px solid #475569; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 12px; color: #fbbf24; margin-top: 16px; }
+    .ref { display: block; color: #94a3b8; margin-top: 2px; }
+    .ctl { display: flex; gap: 6px; margin-top: 8px; }
+    .cr { width: 72px; }
+    .cr.mal { border-color: #f87171; }
+    .mto { color: #34d399; font-weight: bold; margin-top: 8px; }
+    .mto small { color: #94a3b8; font-weight: normal; }
+    .aviso { font-size: 12px; margin-top: 8px; color: #fbbf24; }
+    .aviso.ok { color: #34d399; }
+    .log { background: #020617; border: 1px solid #475569; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 12px; color: #94a3b8; margin-top: 16px; line-height: 1.6; }
+    .log b { color: #cbd5e1; }
+    .log .ok { color: #34d399; }
+    .log .warn { color: #fbbf24; }
+    .log .err { color: #f87171; }
   </style>
 </head>
 <body>
   <div class="box">
     <div class="top">
       <div>
-        <h2 style="margin:0;color:#38bdf8;">Radar Arbitraje Chile <small style="color:#34d399;">[v3.1]</small></h2>
+        <h2 style="margin:0;color:#38bdf8;">Radar Arbitraje Chile <small style="color:#34d399;">[v4.0]</small></h2>
         <small id="st" style="color:#94a3b8;">Listo para escanear</small>
       </div>
       <button id="btn-scan" class="btn" type="button">Escanear Ahora</button>
     </div>
 
     <div class="bar">
-      <label>API Key: <input id="k" type="password" style="width:200px;color:#38bdf8;" placeholder="Pega tu clave" /></label>
-      <label>Betano: <input id="b1" type="number" value="5000" step="500" style="width:85px;" /></label>
-      <label>BetJam: <input id="b2" type="number" value="5000" step="500" style="width:85px;" /></label>
+      <label>Betano: <input id="b1" type="number" min="0" value="5000" step="500" style="width:85px;" /></label>
+      <label>BetJam: <input id="b2" type="number" min="0" value="5000" step="500" style="width:85px;" /></label>
       <span id="cap" style="font-size:13px;color:#cbd5e1;">Viable: $10.000 CLP</span>
     </div>
 
     <div id="out"></div>
-    <div id="log" class="log">Monitor [v3.1]: Esperando clic en "Escanear Ahora"...</div>
+    <div id="log" class="log">Monitor [v4.0]: iniciando...</div>
   </div>
 
   <script>
+  (function () {
+    "use strict";
+
+    /* ---------- utilidades ---------- */
     const $ = id => document.getElementById(id);
     const r500 = v => Math.max(500, Math.round(v / 500) * 500);
     const fmt = v => Number(v || 0).toLocaleString("es-CL");
-    let ops = [];
-
-    $("k").value = localStorage.getItem("odds_key") || "";
-    $("b1").value = localStorage.getItem("saldo_betano") || "5000";
-    $("b2").value = localStorage.getItem("saldo_betjam") || "5000";
-
-    function save() {
-      localStorage.setItem("odds_key", $("k").value.trim());
-      localStorage.setItem("saldo_betano", $("b1").value);
-      localStorage.setItem("saldo_betjam", $("b2").value);
-      draw();
+    const clp = v => (v < 0 ? "-$" : "$") + fmt(Math.abs(v));
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const num = v => { const n = Number(String(v).replace(",", ".")); return isFinite(n) && n > 0 ? n : 0; };
+    const parseCuota = t => { const n = Number(String(t).trim().replace(",", ".")); return n > 1 && n < 1000 ? n : 0; };
+    const fechaCorta = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("es-CL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
+    const ls = {
+      get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* modo privado */ } },
+      del: k => { try { localStorage.removeItem(k); } catch (e) { /* modo privado */ } }
+    };
+    function productos(arr, n) {
+      let res = [[]];
+      for (let i = 0; i < n; i++) {
+        const nx = [];
+        for (const r of res) for (const a of arr) nx.push(r.concat([a]));
+        res = nx;
+      }
+      return res;
     }
 
-    $("k").onchange = save;
-    $("b1").onchange = save;
-    $("b2").onchange = save;
+    /* ---------- configuracion ---------- */
+    const CASAS = ["Betano", "BetJam"];
+    const URL_CASA = { Betano: "https://www.betanosports.com/", BetJam: "https://betjam.com/es" };
+    const UMBRAL_SURE = 0.996;   // surebet pura: suma de inversos < 0.996
+    const UMBRAL_BONO = 1.15;    // matched betting: suma de inversos <= 1.15
+    const GRUPO = { SUREBET: 0, BONO: 1, SIN_VALOR: 2, SIN_SALDO: 3 };
+    const TAG = { SUREBET: ["SUREBET", "#34d399"], BONO: ["CRUCE BONO", "#60a5fa"], SIN_VALOR: ["SIN VALOR", "#94a3b8"], SIN_SALDO: ["SIN SALDO", "#fbbf24"] };
+    const AYUDA_HTTP = {
+      400: "petición inválida o falta la clave en el servidor",
+      401: "clave de The Odds API inválida o desactivada",
+      403: "acceso denegado (origen no permitido)",
+      404: "proxy.php no está en el servidor (falló el despliegue)",
+      422: "parámetros rechazados por The Odds API",
+      429: "créditos agotados o demasiadas peticiones",
+      500: "error interno del proxy (revisa PHP/cURL en Hostinger)",
+      502: "The Odds API no respondió correctamente"
+    };
 
-    function go(ev, m1, m2) {
-      if (navigator.clipboard) navigator.clipboard.writeText(ev + " | $" + fmt(m1) + " vs $" + fmt(m2));
-      window.open("https://betanosports.com", "_blank");
-      window.open("https://betjam.com", "_blank");
+    /* ---------- estado ---------- */
+    let ops = [];            // oportunidades vigentes
+    let porId = {};          // id -> oportunidad
+    let estado = {};         // ajustes del usuario por tarjeta: { c: [cuotas reales], k: [casas fijas] }
+    let origen = "ninguna";  // api | respaldo | ninguna
+    let msgVacio = "Presiona <b>Escanear Ahora</b> para cargar los partidos.";
+    const M = { http: "—", cache: "—", creditos: "—", ultimo: "—", aviso: "", accion: "", error: "" };
+
+    /* ---------- saldos ---------- */
+    ls.del("odds_key");   // la clave ya no vive en el navegador: se inyecta en el servidor
+    $("b1").value = ls.get("saldo_betano") || "5000";
+    $("b2").value = ls.get("saldo_betjam") || "5000";
+    const saldos = () => ({ Betano: num($("b1").value), BetJam: num($("b2").value) });
+    const capital = () => { const s = saldos(); return Math.min(s.Betano, s.BetJam) * 2; };   // capital viable real
+    function guardar() {
+      ls.set("saldo_betano", $("b1").value);
+      ls.set("saldo_betjam", $("b2").value);
+      draw();
+    }
+    $("b1").addEventListener("input", guardar);
+    $("b2").addEventListener("input", guardar);
+
+    /* ---------- motor: resuelve montos, casas y neto de una oportunidad ---------- */
+    function resolver(o) {
+      const ov = estado[o.id] || {};
+      const n = o.patas.length;
+      const S = saldos(), cap = capital();
+      const cuotas = o.patas.map((p, i) => (ov.c && ov.c[i] > 1) ? ov.c[i] : p.c);
+      const confirmada = o.patas.every((p, i) => ov.c && ov.c[i] > 1);
+      const inv = cuotas.reduce((s, c) => s + 1 / c, 0);
+      const roiTeo = (1 / inv - 1) * 100;
+      const vacio = { inv, roiTeo, cuotas, confirmada, casas: [], montos: [], retornos: [], total: 0, retMin: 0, neto: 0, pct: 0 };
+
+      if (cap < 500) {
+        return { ...vacio, ok: false, tipo: "SIN_SALDO", motivo: "Ingresa un saldo de al menos $500 en ambas casas." };
+      }
+
+      const ideal = cuotas.map(c => cap / (c * inv));    // reparto que iguala el retorno de cada resultado
+      const fijas = ov.k || [];
+      let asigs = productos(CASAS, n).filter(a => a.every((k, i) => !fijas[i] || fijas[i] === k));
+      const mixtas = asigs.filter(a => new Set(a).size > 1);   // un cruce usa las dos casas
+      if (mixtas.length) asigs = mixtas;
+
+      const cands = [];
+      for (const asg of asigs) {
+        const carga = { Betano: 0, BetJam: 0 };
+        asg.forEach((k, i) => { carga[k] += ideal[i]; });
+        let f = 1;   // si una casa no alcanza, se reescalan todas las patas para mantener la cobertura
+        CASAS.forEach(k => { if (carga[k] > 0) f = Math.min(f, S[k] / carga[k]); });
+        const base = ideal.map(v => r500(v * f));
+        for (const d of productos([-500, 0, 500], n)) {   // afina el redondeo a $500 buscando el mejor neto
+          const m = base.map((x, i) => Math.max(500, x + d[i]));
+          const suma = { Betano: 0, BetJam: 0 };
+          asg.forEach((k, i) => { suma[k] += m[i]; });
+          if (suma.Betano > S.Betano || suma.BetJam > S.BetJam) continue;   // nunca más que el saldo de cada casa
+          const total = m.reduce((a, x) => a + x, 0);
+          const ret = m.map((x, i) => Math.round(x * cuotas[i]));
+          cands.push({ asg, m, total, ret, neto: Math.min(...ret) - total });
+        }
+      }
+      if (!cands.length) {
+        return { ...vacio, ok: false, tipo: "SIN_SALDO", motivo: "Saldo insuficiente en alguna casa para esta combinación (mínimo $500 por apuesta)." };
+      }
+
+      const pos = cands.filter(c => c.neto > 0);
+      let mejor;
+      if (pos.length) {   // hay ganancia asegurada: maximizar el neto en pesos
+        mejor = pos.reduce((a, c) => (c.neto > a.neto || (c.neto === a.neto && c.total < a.total)) ? c : a);
+      } else {            // cruce de bono: minimizar la pérdida porcentual usando el mayor monto
+        mejor = cands.reduce((a, c) => {
+          const pa = a.neto / a.total, pc = c.neto / c.total;
+          return (pc > pa || (pc === pa && c.total > a.total)) ? c : a;
+        });
+      }
+
+      let tipo;
+      if (inv < UMBRAL_SURE && mejor.neto > 0) tipo = "SUREBET";
+      else if (inv <= UMBRAL_BONO) tipo = "BONO";
+      else tipo = "SIN_VALOR";
+
+      return {
+        inv, roiTeo, cuotas, confirmada, ok: true, tipo, motivo: "",
+        casas: mejor.asg, montos: mejor.m, retornos: mejor.ret,
+        total: mejor.total, retMin: Math.min(...mejor.ret), neto: mejor.neto,
+        pct: mejor.neto / mejor.total * 100
+      };
+    }
+
+    /* ---------- datos: API -> oportunidades ---------- */
+    function procesar(data) {
+      const ahora = Date.now();
+      const lista = [];
+      let enVivo = 0;
+      for (const ev of data) {
+        if (ev.commence_time && new Date(ev.commence_time).getTime() <= ahora) { enVivo++; continue; }   // en vivo: cuotas inestables
+        const best = {};
+        for (const b of (ev.bookmakers || [])) {
+          for (const m of (b.markets || [])) {
+            if (m.key !== "h2h") continue;
+            for (const o of (m.outcomes || [])) {
+              if (!(o.price > 1)) continue;
+              if (!best[o.name] || o.price > best[o.name].c) best[o.name] = { c: o.price, casa: b.title };
+            }
+          }
+        }
+        const ks = Object.keys(best);
+        if (ks.length < 2 || ks.length > 3) continue;
+        const inv = ks.reduce((s, k) => s + 1 / best[k].c, 0);
+        if (inv > UMBRAL_BONO) continue;
+        lista.push({
+          id: ev.id || (ev.home_team + "|" + ev.away_team + "|" + ev.commence_time),
+          dep: ev.sport_title || ev.sport_key || "Deporte",
+          ev: ev.home_team + " vs " + ev.away_team,
+          ini: ev.commence_time,
+          inv,
+          patas: ks.map(k => ({ res: k, casa: best[k].casa, c: best[k].c }))
+        });
+      }
+      lista.sort((a, b) => a.inv - b.inv);
+      return { lista: lista.slice(0, 25), enVivo };
+    }
+
+    function adaptar(x) {   // oportunidades.json (escaner.py) -> misma estructura que la API
+      const patas = (x.apuestas || []).map(a => ({ res: a.resultado, casa: a.casa, c: Number(a.cuota) })).filter(p => p.c > 1);
+      if (patas.length < 2 || patas.length > 3) return null;
+      if (x.fecha_utc && new Date(x.fecha_utc).getTime() <= Date.now()) return null;
+      return {
+        id: x.id || (x.evento + "|" + x.fecha_utc),
+        dep: x.deporte || "Deporte",
+        ev: x.evento,
+        ini: x.fecha_utc,
+        inv: patas.reduce((s, p) => s + 1 / p.c, 0),
+        patas
+      };
+    }
+
+    function indexar() {
+      porId = {};
+      ops.forEach(o => { porId[o.id] = o; });
+    }
+
+    /* ---------- vista ---------- */
+    function cardHTML(o) {
+      const ov = estado[o.id] || {};
+      const legs = o.patas.map((p, i) => `
+        <div class="leg">
+          <b>${esc(p.res)}</b>
+          <small class="ref">Ref. API: ${esc(p.casa)} @ ${p.c}</small>
+          <div class="ctl">
+            <input class="cr" type="text" inputmode="decimal" autocomplete="off" data-id="${esc(o.id)}" data-i="${i}"
+                   placeholder="${p.c}" value="${ov.c && ov.c[i] > 1 ? ov.c[i] : ""}" title="Cuota real que ves en la casa" aria-label="Cuota real de ${esc(p.res)}" />
+            <select class="cs" data-id="${esc(o.id)}" data-i="${i}" aria-label="Casa para ${esc(p.res)}">
+              <option value="">Auto</option>
+              ${CASAS.map(k => `<option value="${k}"${ov.k && ov.k[i] === k ? " selected" : ""}>${k}</option>`).join("")}
+            </select>
+          </div>
+          <div class="mto" data-f="m${i}"></div>
+        </div>`).join("");
+      return `<div class="card" data-id="${esc(o.id)}">
+        <div class="rowh">
+          <span><b data-f="tag"></b> <b data-f="pct"></b> · <small>${esc(o.dep)} · ${esc(fechaCorta(o.ini))}</small></span>
+          <button class="go" type="button" data-go="${esc(o.id)}">¡GO! Apostar</button>
+        </div>
+        <h3>${esc(o.ev)}</h3>
+        <small class="sum">Inversión: <span data-f="tot"></span> · Retorno mínimo: <span data-f="ret"></span> · Neto: <b data-f="neto"></b></small>
+        <div class="grid">${legs}</div>
+        <div class="aviso" data-f="aviso"></div>
+      </div>`;
+    }
+
+    function refrescar(o, el) {
+      if (!el) return;
+      const r = resolver(o);
+      const q = f => el.querySelector('[data-f="' + f + '"]');
+      const tag = q("tag");
+      tag.textContent = TAG[r.tipo][0];
+      tag.style.color = TAG[r.tipo][1];
+      q("pct").textContent = r.ok
+        ? "(" + (r.pct >= 0 ? "+" : "") + r.pct.toFixed(2) + "% neto · teórico " + r.roiTeo.toFixed(2) + "%)"
+        : "(teórico " + r.roiTeo.toFixed(2) + "%)";
+      q("tot").textContent = r.ok ? clp(r.total) + " CLP" : "—";
+      q("ret").textContent = r.ok ? clp(r.retMin) + " CLP" : "—";
+      const neto = q("neto");
+      neto.textContent = r.ok ? clp(r.neto) + " CLP" : "—";
+      neto.style.color = r.neto > 0 ? "#34d399" : "#fbbf24";
+      o.patas.forEach((p, i) => {
+        q("m" + i).innerHTML = r.ok
+          ? esc(r.casas[i]) + " · " + clp(r.montos[i]) + " CLP <small>(cuota " + r.cuotas[i] + " → " + clp(r.retornos[i]) + ")</small>"
+          : "—";
+      });
+      const av = q("aviso");
+      if (!r.ok) {
+        av.className = "aviso"; av.textContent = r.motivo;
+      } else if (r.tipo === "SIN_VALOR") {
+        av.className = "aviso"; av.textContent = "Con estas cuotas ya no hay valor (suma de inversos " + r.inv.toFixed(3) + " > " + UMBRAL_BONO + ").";
+      } else if (!r.confirmada) {
+        av.className = "aviso"; av.textContent = "⚠ Cuotas de referencia de la API. Escribe la cuota real que ves en Betano/BetJam en cada recuadro: el resultado puede cambiar.";
+      } else {
+        av.className = "aviso ok"; av.textContent = "✓ Cuotas confirmadas por ti.";
+      }
+      el.querySelector(".go").disabled = !r.ok || r.tipo === "SIN_VALOR";
     }
 
     function draw() {
-      const tope = Math.min(Number($("b1").value) || 0, Number($("b2").value) || 0);
-      const cap = tope * 2;
-      $("cap").textContent = "Viable: $" + fmt(cap) + " CLP ($" + fmt(tope) + "/casa)";
+      const S = saldos();
+      $("cap").textContent = "Viable: $" + fmt(capital()) + " CLP (Betano $" + fmt(S.Betano) + " · BetJam $" + fmt(S.BetJam) + ")";
+      const out = $("out");
       if (!ops.length) {
-        $("out").innerHTML = '<div class="card">Presiona <b>Escanear Ahora</b> para cargar los partidos.</div>';
+        out.innerHTML = '<div class="card">' + msgVacio + "</div>";
         return;
       }
-      $("out").innerHTML = ops.map(o => {
-        const patas = o.patas.map(p => {
-          const m = r500((cap * (1 / p.c)) / o.inv);
-          return { ...p, m, ret: Math.round(m * p.c) };
-        });
-        const invT = patas.reduce((s, x) => s + x.m, 0);
-        const neto = Math.min(...patas.map(x => x.ret)) - invT;
-        return `<div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span><b style="color:${o.roi >= 0 ? '#34d399' : '#60a5fa'}">${o.roi >= 0 ? 'SUREBET' : 'CRUCE BONO'} (${o.roi}%)</b> · <small>${o.dep}</small></span>
-            <button class="go" onclick="go('${o.ev.replace(/'/g, "")}', ${patas[0]?.m || 5000}, ${patas[1]?.m || 5000})">¡GO! Apostar</button>
-          </div>
-          <h3 style="margin:8px 0 4px;">${o.ev}</h3>
-          <small style="color:#94a3b8;">Inversión: $${fmt(invT)} CLP · Neto: <b style="color:${neto >= 0 ? '#34d399' : '#fbbf24'}">$${fmt(neto)} CLP</b></small>
-          <div class="grid">${patas.map(p => `<div class="leg"><b>${p.casa}</b><br><small>${p.res} · Cuota ${p.c}</small><div style="color:#34d399;font-weight:bold;margin-top:4px;">$${fmt(p.m)} CLP</div></div>`).join("")}</div>
-        </div>`;
-      }).join("");
+      // Surebets puras primero, luego cruces de bono; cada grupo de mayor a menor rentabilidad.
+      const lista = ops.map(o => ({ o, r: resolver(o) })).sort((a, b) =>
+        (GRUPO[a.r.tipo] - GRUPO[b.r.tipo]) ||
+        ((b.r.ok ? b.r.pct : b.r.roiTeo) - (a.r.ok ? a.r.pct : a.r.roiTeo)) ||
+        (b.r.roiTeo - a.r.roiTeo));
+      out.innerHTML = lista.map(x => cardHTML(x.o)).join("");
+      const cards = out.querySelectorAll(".card");
+      lista.forEach((x, i) => refrescar(x.o, cards[i]));
     }
 
-    $("btn-scan").onclick = async function() {
-      save();
-      const key = $("k").value.trim();
-      if (!key) { $("log").textContent = "ERROR: Pega tu API Key primero."; return; }
-      $("log").textContent = "Consultando The Odds API...";
+    /* ---------- monitor de diagnostico ---------- */
+    function pintar() {
+      const cls = M.error ? "err" : (M.http.charAt(0) === "2" ? "ok" : "warn");
+      $("log").innerHTML =
+        '<div><b>proxy.php</b>: <span class="' + cls + '">HTTP ' + esc(M.http) + "</span> · caché " + esc(M.cache) + "</div>" +
+        "<div><b>Créditos The Odds API</b>: " + esc(M.creditos) + " · último escaneo: " + esc(M.ultimo) + " · datos: " + esc(origen) + "</div>" +
+        (M.aviso ? '<div class="warn">' + esc(M.aviso) + "</div>" : "") +
+        (M.accion ? "<div>" + esc(M.accion) + "</div>" : "") +
+        (M.error ? '<div class="err">ERROR: ' + esc(M.error) + "</div>" : "");
+    }
+
+    /* ---------- escaneo ---------- */
+    async function respaldo() {
       try {
-        const r = await fetch("proxy.php?key=" + encodeURIComponent(key));
-        const rem = r.headers.get("x-requests-remaining") || "N/A";
+        const r = await fetch("oportunidades.json?t=" + Date.now(), { cache: "no-store" });
+        if (!r.ok) throw new Error("oportunidades.json HTTP " + r.status);
+        const j = await r.json();
+        ops = (j.oportunidades || []).map(adaptar).filter(Boolean);
+        origen = "respaldo";
+        M.aviso = "Mostrando respaldo del escáner de GitHub (" + (j.actualizado_chile || "sin fecha") + " hora Chile). Verifica las cuotas antes de apostar.";
+        msgVacio = "El respaldo no tiene oportunidades vigentes. Reintenta el escaneo más tarde.";
+      } catch (e) {
+        ops = [];
+        origen = "ninguna";
+        M.aviso = "Sin respaldo disponible: " + e.message;
+        msgVacio = "No hay datos: el proxy falló y no existe respaldo. Revisa el monitor al pie.";
+      }
+      indexar();
+      draw();
+    }
+
+    async function escanear() {
+      const btn = $("btn-scan");
+      btn.disabled = true;
+      btn.textContent = "Escaneando...";
+      M.error = ""; M.aviso = ""; M.accion = "";
+      if (!ops.length) { msgVacio = "Consultando The Odds API..."; draw(); }
+      pintar();
+      try {
+        let r;
+        try {
+          r = await fetch("proxy.php", { cache: "no-store" });
+        } catch (e) {
+          M.http = "sin respuesta";
+          throw new Error("No se pudo contactar proxy.php (sin internet o el archivo no está desplegado).");
+        }
+        M.http = r.status + (r.ok ? " OK" : "");
+        const q = r.headers.get("X-Quota-Remaining");
+        if (q) M.creditos = q;
+        const estadoCache = r.headers.get("X-Cache");
+        const edad = Number(r.headers.get("X-Cache-Age") || 0);
+        M.cache = estadoCache ? estadoCache + (edad ? " (" + Math.round(edad / 60) + " min)" : "") : "—";
+        const aviso = r.headers.get("X-Proxy-Warning");
+        const txt = await r.text();
+        let data = null;
+        try { data = JSON.parse(txt); } catch (e) { /* no era JSON */ }
+
         if (!r.ok) {
-          $("log").textContent = "ERROR HTTP " + r.status + ": " + (await r.text());
-          return;
+          const det = data && (data.error || data.message) ? [data.error || data.message, data.detalle].filter(Boolean).join(" — ") : txt.replace(/\s+/g, " ").slice(0, 120);
+          throw new Error("HTTP " + r.status + " (" + (AYUDA_HTTP[r.status] || "error") + ")" + (det ? ": " + det : ""));
         }
-        const data = await r.json();
-        $("log").textContent = "OK: " + data.length + " partidos recibidos · Créditos restantes: " + rem;
-        $("st").textContent = "Actualizado: " + new Date().toLocaleTimeString("es-CL") + " · Créditos: " + rem;
-        const tmp = [];
-        for (const ev of data) {
-          const best = {};
-          for (const b of (ev.bookmakers || [])) {
-            for (const m of (b.markets || [])) {
-              if (m.key !== "h2h") continue;
-              for (const o of (m.outcomes || [])) {
-                if (!best[o.name] || o.price > best[o.name].c) best[o.name] = { c: o.price, casa: b.title };
-              }
-            }
-          }
-          const ks = Object.keys(best);
-          if (ks.length < 2) continue;
-          const inv = ks.reduce((s, k) => s + (1 / best[k].c), 0);
-          if (inv <= 1.15) {
-            tmp.push({
-              dep: ev.sport_title || ev.sport_key,
-              ev: ev.home_team + " vs " + ev.away_team,
-              roi: Number((((1 / inv) - 1) * 100).toFixed(2)),
-              inv,
-              patas: ks.map(k => ({ res: k, casa: best[k].casa, c: best[k].c }))
-            });
-          }
-        }
-        ops = tmp.sort((a, b) => b.roi - a.roi).slice(0, 20);
+        if (!Array.isArray(data)) throw new Error("Respuesta inesperada del proxy: no es una lista de partidos.");
+
+        const res = procesar(data);
+        ops = res.lista;
+        origen = "api";
+        indexar();
+        const avisos = [];
+        if (aviso) avisos.push(aviso);
+        if (estadoCache === "STALE" || edad > 900) avisos.push("Datos con " + Math.round(edad / 60) + " min de antigüedad: las cuotas pueden haber cambiado.");
+        if (Number(q) > 0 && Number(q) < 50) avisos.push("Quedan pocos créditos de The Odds API (" + q + ").");
+        if (res.enVivo) avisos.push(res.enVivo + " partidos en vivo omitidos (cuotas inestables).");
+        M.aviso = avisos.join(" ");
+        M.ultimo = new Date().toLocaleTimeString("es-CL");
+        $("st").textContent = "Actualizado: " + M.ultimo + " · " + data.length + " partidos · " + ops.length + " cruces · Créditos: " + M.creditos;
+        msgVacio = "Ningún partido tiene suma de inversos ≤ " + UMBRAL_BONO + " en este escaneo.";
         draw();
       } catch (e) {
-        $("log").textContent = "ERROR RED: " + e.message;
+        M.error = e.message;
+        $("st").textContent = "Error al escanear: usando respaldo si existe";
+        await respaldo();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Escanear Ahora";
+        pintar();
       }
-    };
+    }
 
+    /* ---------- accion: ¡GO! Apostar ---------- */
+    function copiarLegacy(txt) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;opacity:0;top:0;left:0;";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function copiar(txt) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(txt).then(() => true, () => copiarLegacy(txt));
+      }
+      return Promise.resolve(copiarLegacy(txt));
+    }
+
+    async function apostar(id) {
+      const o = porId[id];
+      if (!o) return;
+      const r = resolver(o);
+      if (!r.ok || r.tipo === "SIN_VALOR") {
+        M.accion = ""; M.error = "Este cruce no es ejecutable con tus saldos y cuotas actuales.";
+        pintar();
+        return;
+      }
+      M.error = "";
+      const lineas = o.patas.map((p, i) => (i + 1) + ") " + p.res + " → " + r.casas[i] + " · cuota " + r.cuotas[i] + " · " + clp(r.montos[i]) + " CLP");
+      const txt = [
+        TAG[r.tipo][0] + " " + (r.pct >= 0 ? "+" : "") + r.pct.toFixed(2) + "% · " + o.dep,
+        o.ev + (o.ini ? " (" + fechaCorta(o.ini) + ")" : ""),
+        ...lineas,
+        "Inversión " + clp(r.total) + " CLP · Retorno mínimo " + clp(r.retMin) + " CLP · Neto " + clp(r.neto) + " CLP",
+        r.confirmada ? "Cuotas confirmadas en las casas." : "⚠ Cuotas de referencia de la API: verifica en cada casa antes de apostar."
+      ].join("\n");
+
+      const copia = copiar(txt);   // se inicia con la pestaña aún enfocada
+      const bloqueadas = [];
+      CASAS.forEach(k => {
+        const w = window.open(URL_CASA[k], "_blank");
+        if (w) { try { w.opener = null; } catch (e) { /* ignorar */ } } else { bloqueadas.push(k); }
+      });
+      const ok = await copia;
+      M.accion = (ok ? "Resumen copiado al portapapeles. " : "No se pudo copiar al portapapeles. ") +
+        (bloqueadas.length ? "El navegador bloqueó la pestaña de " + bloqueadas.join(" y ") + ": permite las ventanas emergentes para este sitio." : "Se abrieron Betano y BetJam.");
+      pintar();
+    }
+
+    /* ---------- eventos ---------- */
+    $("btn-scan").addEventListener("click", escanear);
+    const out = $("out");
+    out.addEventListener("input", e => {
+      const t = e.target;
+      if (!t.classList.contains("cr")) return;
+      const id = t.dataset.id, i = Number(t.dataset.i);
+      const st = estado[id] || (estado[id] = { c: [], k: [] });
+      const v = parseCuota(t.value);
+      st.c[i] = v || undefined;
+      t.classList.toggle("mal", t.value.trim() !== "" && !v);
+      refrescar(porId[id], t.closest(".card"));
+    });
+    out.addEventListener("change", e => {
+      const t = e.target;
+      if (!t.classList.contains("cs")) return;
+      const id = t.dataset.id, i = Number(t.dataset.i);
+      const st = estado[id] || (estado[id] = { c: [], k: [] });
+      st.k[i] = t.value || undefined;
+      refrescar(porId[id], t.closest(".card"));
+    });
+    out.addEventListener("click", e => {
+      const b = e.target.closest("[data-go]");
+      if (b && !b.disabled) apostar(b.dataset.go);
+    });
+
+    /* ---------- inicio ---------- */
     draw();
-    if ($("k").value) $("btn-scan").click();
+    pintar();
+    escanear();   // la clave vive en el servidor y la caché de proxy.php evita gastar créditos de más
+  })();
   </script>
 </body>
 </html>

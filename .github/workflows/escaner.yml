@@ -2,11 +2,16 @@ name: Escaner Arbitraje y Despliegue Hostinger
 
 on:
   schedule:
-    - cron: '0 13,15,17,19,21,23,1 * * *'
+    # 3 corridas al dia: 11:00, 17:00 y 21:00 hora Chile (UTC-3). Presupuesto de creditos de The Odds API.
+    - cron: '0 14,20,0 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: escaner-hostinger
+  cancel-in-progress: false
 
 jobs:
   escanear-y-publicar:
@@ -24,6 +29,8 @@ jobs:
         run: pip install requests
 
       - name: Ejecutar escaner de cuotas
+        # Si el escaner falla igual se publica el sitio (index.html y proxy.php no dependen de el).
+        continue-on-error: true
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python escaner.py
@@ -33,13 +40,38 @@ jobs:
           git config user.name "Radar Arbitraje Bot"
           git config user.email "bot@carlosvergaradelrio.online"
           git add oportunidades.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualiza oportunidades" && git push)
+          if git diff --staged --quiet; then
+            echo "Sin cambios en oportunidades.json"
+          else
+            git commit -m "Actualiza oportunidades"
+            git pull --rebase origin main
+            git push
+          fi
 
-      - name: Preparar carpeta sin cache
+      - name: Preparar carpeta dist (sin cache)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
+          set -euo pipefail
+          rm -rf dist
           mkdir -p dist
+
           cp index.html dist/
-          cp oportunidades.json dist/
+          cp proxy.php dist/
+          if [ -f oportunidades.json ]; then
+            cp oportunidades.json dist/
+          else
+            echo '{"actualizado_chile":"sin datos","creditos_api_restantes":"N/A","presupuesto_base_clp":0,"total_oportunidades":0,"oportunidades":[]}' > dist/oportunidades.json
+          fi
+
+          # config.php: la clave se inyecta aqui desde el secreto (no queda en el repo ni en el navegador)
+          KEY="$(printf '%s' "$ODDS_API_KEY" | tr -cd 'A-Za-z0-9')"
+          if [ -z "$KEY" ]; then
+            echo "::error::El secreto ODDS_API_KEY esta vacio: no se publica para no dejar el sitio sin clave"
+            exit 1
+          fi
+          printf "<?php\nreturn ['odds_key' => '%s'];\n" "$KEY" > dist/config.php
+
           cat << 'EOF' > dist/.htaccess
           <IfModule LiteSpeed>
             CacheDisable public /
@@ -47,8 +79,34 @@ jobs:
           </IfModule>
           <IfModule mod_headers.c>
             Header set Cache-Control "no-cache, no-store, must-revalidate"
+            Header set Pragma "no-cache"
+            Header set Expires "0"
+          </IfModule>
+          <IfModule mod_authz_core.c>
+            <FilesMatch "^(config\.php|radar_odds_.*\.json)$">
+              Require all denied
+            </FilesMatch>
+          </IfModule>
+          <IfModule !mod_authz_core.c>
+            <FilesMatch "^(config\.php|radar_odds_.*\.json)$">
+              Order allow,deny
+              Deny from all
+            </FilesMatch>
           </IfModule>
           EOF
+
+      - name: Validar carpeta dist
+        run: |
+          set -euo pipefail
+          for f in index.html proxy.php config.php oportunidades.json .htaccess; do
+            test -s "dist/$f" || { echo "::error::Falta dist/$f"; exit 1; }
+          done
+          if command -v php >/dev/null 2>&1; then
+            php -l dist/proxy.php
+            php -l dist/config.php
+          fi
+          python -m py_compile escaner.py
+          ls -la dist
 
       - name: Publicar en carlosvergaradelrio.online/apuestas
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -59,3 +117,23 @@ jobs:
           local-dir: ./dist/
           server-dir: /public_html/apuestas/
           dangerous-clean-slate: true
+
+      - name: Verificar despliegue (proxy.php responde)
+        run: |
+          ok=0
+          for i in 1 2 3 4 5; do
+            code=$(curl -sL -o /tmp/ping.json -w '%{http_code}' "https://carlosvergaradelrio.online/apuestas/proxy.php?ping=1" || true)
+            echo "Intento $i: HTTP ${code:-000}"
+            if [ "${code:-000}" = "200" ] && grep -q '"ok":true' /tmp/ping.json && grep -q '"config":true' /tmp/ping.json; then
+              ok=1
+              cat /tmp/ping.json
+              echo
+              break
+            fi
+            sleep 10
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::proxy.php?ping=1 no responde 200 con config:true tras el despliegue"
+            cat /tmp/ping.json 2>/dev/null || true
+            exit 1
+          fi
