@@ -3,182 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Radar Arbitraje Chile · En Vivo [v3.0]</title>
+  <title>Radar Arbitraje Chile [v3.1]</title>
   <style>
-    :root { color-scheme: dark; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #334155; padding-bottom: 14px; margin-bottom: 18px; }
-    h1 { font-size: 1.35rem; margin: 0; color: #38bdf8; }
-    .meta { font-size: 0.85rem; color: #94a3b8; }
-    .wallet-bar { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .wallet-item { display: flex; align-items: center; gap: 6px; }
-    .wallet-item input { background: #0f172a; border: 1px solid #475569; color: #34d399; font-weight: bold; padding: 8px; border-radius: 6px; width: 95px; }
-    .api-input { width: 210px !important; color: #38bdf8 !important; font-family: monospace; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: bold; }
-    .surebet { background: #065f46; color: #6ee7b7; }
-    .matched { background: #1e40af; color: #93c5fd; }
-    .sport-tag { background: #334155; color: #e2e8f0; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; margin-left: 6px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
-    .leg { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #1e293b; }
-    .amount { font-size: 1.15rem; font-weight: bold; color: #34d399; margin-top: 4px; }
-    .btn, .btn-go { border: 0; border-radius: 6px; cursor: pointer; font-weight: 700; }
-    .btn { background: #0284c7; color: white; padding: 8px 14px; }
-    .btn-go { background: #10b981; color: #064e3b; padding: 10px 20px; font-size: .95rem; }
-    .btn-go:hover { background: #34d399; }
-    .diagnostic { max-width: 960px; margin: 24px auto 0; padding: 12px; background: #020617; border: 1px solid #475569; border-radius: 8px; font: .8rem/1.5 ui-monospace, monospace; color: #cbd5e1; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
+    .box { max-width: 920px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 16px; }
+    .bar { background: #1e293b; padding: 12px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    input { background: #0f172a; border: 1px solid #475569; color: #34d399; padding: 8px; border-radius: 6px; font-weight: bold; }
+    .btn { background: #0284c7; color: #fff; border: 0; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .go { background: #10b981; color: #064e3b; border: 0; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 800; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 10px; }
+    .leg { background: #0f172a; padding: 10px; border-radius: 6px; }
+    .log { background: #020617; border: 1px solid #475569; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 12px; color: #fbbf24; margin-top: 16px; }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
+  <div class="box">
+    <div class="top">
       <div>
-        <h1>Radar Arbitraje Chile · Directo en Vivo <span style="font-size:.75rem;color:#34d399">[v3.0]</span></h1>
-        <div class="meta" id="status">Ingresa tu API Key para escanear al instante</div>
+        <h2 style="margin:0;color:#38bdf8;">Radar Arbitraje Chile <small style="color:#34d399;">[v3.1]</small></h2>
+        <small id="st" style="color:#94a3b8;">Listo para escanear</small>
       </div>
-      <button class="btn" type="button" onclick="escanearEnVivo()">Escanear Ahora</button>
-    </header>
+      <button id="btn-scan" class="btn" type="button">Escanear Ahora</button>
+    </div>
 
-    <section class="wallet-bar">
-      <label class="wallet-item"><strong style="color:#38bdf8">Odds API Key:</strong><input type="password" id="api-key" class="api-input" placeholder="Pega tu clave aquí" onchange="guardarConfig()" /></label>
-      <label class="wallet-item"><strong style="color:#f97316">Betano:</strong><input type="number" id="saldo-betano" value="5000" step="500" onchange="guardarConfig()" /></label>
-      <label class="wallet-item"><strong style="color:#a855f7">BetJam:</strong><input type="number" id="saldo-betjam" value="5000" step="500" onchange="guardarConfig()" /></label>
-      <div class="meta" id="viabilidad-msg">Viable: $10.000 CLP ($5.000/casa)</div>
-    </section>
+    <div class="bar">
+      <label>API Key: <input id="k" type="password" style="width:200px;color:#38bdf8;" placeholder="Pega tu clave" /></label>
+      <label>Betano: <input id="b1" type="number" value="5000" step="500" style="width:85px;" /></label>
+      <label>BetJam: <input id="b2" type="number" value="5000" step="500" style="width:85px;" /></label>
+      <span id="cap" style="font-size:13px;color:#cbd5e1;">Viable: $10.000 CLP</span>
+    </div>
 
-    <section id="lista"></section>
-  </main>
-
-  <footer class="diagnostic">
-    <strong style="color:#fbbf24;">🔍 Monitor Directo Navegador (Sin bloqueo GitHub/Hostinger):</strong>
-    <div id="diag">Listo. Pega tu ODDS_API_KEY arriba y presiona "Escanear Ahora".</div>
-  </footer>
+    <div id="out"></div>
+    <div id="log" class="log">Monitor [v3.1]: Esperando clic en "Escanear Ahora"...</div>
+  </div>
 
   <script>
-    let oportunidades = [];
-    const fmt = v => Number(v || 0).toLocaleString("es-CL");
+    const $ = id => document.getElementById(id);
     const r500 = v => Math.max(500, Math.round(v / 500) * 500);
+    const fmt = v => Number(v || 0).toLocaleString("es-CL");
+    let ops = [];
 
-    function guardarConfig() {
-      localStorage.setItem("odds_key", document.getElementById("api-key").value.trim());
-      localStorage.setItem("saldo_betano", document.getElementById("saldo-betano").value);
-      localStorage.setItem("saldo_betjam", document.getElementById("saldo-betjam").value);
-      renderizar();
+    $("k").value = localStorage.getItem("odds_key") || "";
+    $("b1").value = localStorage.getItem("saldo_betano") || "5000";
+    $("b2").value = localStorage.getItem("saldo_betjam") || "5000";
+
+    function save() {
+      localStorage.setItem("odds_key", $("k").value.trim());
+      localStorage.setItem("saldo_betano", $("b1").value);
+      localStorage.setItem("saldo_betjam", $("b2").value);
+      draw();
     }
 
-    function cargarConfig() {
-      if (localStorage.getItem("odds_key")) document.getElementById("api-key").value = localStorage.getItem("odds_key");
-      if (localStorage.getItem("saldo_betano")) document.getElementById("saldo-betano").value = localStorage.getItem("saldo_betano");
-      if (localStorage.getItem("saldo_betjam")) document.getElementById("saldo-betjam").value = localStorage.getItem("saldo_betjam");
+    $("k").onchange = save;
+    $("b1").onchange = save;
+    $("b2").onchange = save;
+
+    function go(ev, m1, m2) {
+      if (navigator.clipboard) navigator.clipboard.writeText(ev + " | $" + fmt(m1) + " vs $" + fmt(m2));
+      window.open("https://betanosports.com", "_blank");
+      window.open("https://betjam.com", "_blank");
     }
 
-    function ejecutarGo(evento, deporte, montoA, montoB) {
-      navigator.clipboard?.writeText(`${evento} | Lado A: $${fmt(montoA)} CLP | Lado B: $${fmt(montoB)} CLP`);
-      const d = (deporte || "").toLowerCase();
-      let u1 = "https://betanosports.com";
-      let u2 = "https://betjam.com";
-      if (d.includes("basketball") || d.includes("nba")) {
-        u1 = "https://betanosports.com";
-        u2 = "https://betjam.com";
-      } else if (d.includes("tennis")) {
-        u1 = "https://betanosports.com";
-        u2 = "https://betjam.com";
-      } else if (d.includes("hockey") || d.includes("nhl")) {
-        u1 = "https://betanosports.com";
-        u2 = "https://betjam.com";
-      }
-      window.open(u1, "_blank");
-      window.open(u2, "_blank");
-    }
-
-    async function escanearEnVivo() {
-      const key = document.getElementById("api-key").value.trim();
-      const diag = document.getElementById("diag");
-      const status = document.getElementById("status");
-      if (!key) {
-        diag.textContent = "⚠️ Falta pegar tu clave de The Odds API en el campo azul de arriba.";
+    function draw() {
+      const tope = Math.min(Number($("b1").value) || 0, Number($("b2").value) || 0);
+      const cap = tope * 2;
+      $("cap").textContent = "Viable: $" + fmt(cap) + " CLP ($" + fmt(tope) + "/casa)";
+      if (!ops.length) {
+        $("out").innerHTML = '<div class="card">Presiona <b>Escanear Ahora</b> para cargar los partidos.</div>';
         return;
       }
-      status.textContent = "Consultando cuotas mundiales desde tu navegador...";
-      diag.textContent = "Conectando directo a https://the-odds-api.com...";
+      $("out").innerHTML = ops.map(o => {
+        const patas = o.patas.map(p => {
+          const m = r500((cap * (1 / p.c)) / o.inv);
+          return { ...p, m, ret: Math.round(m * p.c) };
+        });
+        const invT = patas.reduce((s, x) => s + x.m, 0);
+        const neto = Math.min(...patas.map(x => x.ret)) - invT;
+        return `<div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span><b style="color:${o.roi >= 0 ? '#34d399' : '#60a5fa'}">${o.roi >= 0 ? 'SUREBET' : 'CRUCE BONO'} (${o.roi}%)</b> · <small>${o.dep}</small></span>
+            <button class="go" onclick="go('${o.ev.replace(/'/g, "")}', ${patas[0]?.m || 5000}, ${patas[1]?.m || 5000})">¡GO! Apostar</button>
+          </div>
+          <h3 style="margin:8px 0 4px;">${o.ev}</h3>
+          <small style="color:#94a3b8;">Inversión: $${fmt(invT)} CLP · Neto: <b style="color:${neto >= 0 ? '#34d399' : '#fbbf24'}">$${fmt(neto)} CLP</b></small>
+          <div class="grid">${patas.map(p => `<div class="leg"><b>${p.casa}</b><br><small>${p.res} · Cuota ${p.c}</small><div style="color:#34d399;font-weight:bold;margin-top:4px;">$${fmt(p.m)} CLP</div></div>`).join("")}</div>
+        </div>`;
+      }).join("");
+    }
 
+    $("btn-scan").onclick = async function() {
+      save();
+      const key = $("k").value.trim();
+      if (!key) { $("log").textContent = "ERROR: Pega tu API Key primero."; return; }
+      $("log").textContent = "Consultando The Odds API...";
       try {
-        const res = await fetch(`https://the-odds-api.com{key}&regions=eu,uk,us&markets=h2h&oddsFormat=decimal`);
-        const rem = res.headers.get("x-requests-remaining") || "N/A";
-        if (!res.ok) {
-          const err = await res.text();
-          diag.textContent = `❌ Error HTTP ${res.status}: ${err}`;
-          status.textContent = "Error en la consulta API";
+        const r = await fetch("https://the-odds-api.com" + encodeURIComponent(key) + "&regions=eu,uk,us&markets=h2h&oddsFormat=decimal");
+        const rem = r.headers.get("x-requests-remaining") || "N/A";
+        if (!r.ok) {
+          $("log").textContent = "ERROR HTTP " + r.status + ": " + (await r.text());
           return;
         }
-        const eventos = await res.json();
-        diag.textContent = `✅ HTTP 200 OK · ${eventos.length} partidos recibidos · Créditos API restantes: ${rem}`;
-        status.textContent = `Escaneo en vivo: ${new Date().toLocaleTimeString("es-CL")} · Créditos restantes: ${rem}`;
-
-        const lista = [];
-        for (const ev of eventos) {
-          const mejores = {};
+        const data = await r.json();
+        $("log").textContent = "OK: " + data.length + " partidos recibidos · Créditos restantes: " + rem;
+        $("st").textContent = "Actualizado: " + new Date().toLocaleTimeString("es-CL") + " · Créditos: " + rem;
+        const tmp = [];
+        for (const ev of data) {
+          const best = {};
           for (const b of (ev.bookmakers || [])) {
             for (const m of (b.markets || [])) {
               if (m.key !== "h2h") continue;
               for (const o of (m.outcomes || [])) {
-                if (!mejores[o.name] || o.price > mejores[o.name].cuota) {
-                  mejores[o.name] = { cuota: o.price, casa: b.title };
-                }
+                if (!best[o.name] || o.price > best[o.name].c) best[o.name] = { c: o.price, casa: b.title };
               }
             }
           }
-          const keys = Object.keys(mejores);
-          if (keys.length < 2) continue;
-          const inv = keys.reduce((s, k) => s + (1 / mejores[k].cuota), 0);
+          const ks = Object.keys(best);
+          if (ks.length < 2) continue;
+          const inv = ks.reduce((s, k) => s + (1 / best[k].c), 0);
           if (inv <= 1.15) {
-            const roi = ((1 / inv) - 1) * 100;
-            lista.push({
-              tipo: inv < 0.996 ? "SUREBET" : "MATCHED_BETTING",
-              deporte: ev.sport_title || ev.sport_key,
-              evento: `${ev.home_team} vs ${ev.away_team}`,
-              fecha_utc: ev.commence_time,
-              rentabilidad_pct: Number(roi.toFixed(2)),
-              inv_sum: inv,
-              mejores
+            tmp.push({
+              dep: ev.sport_title || ev.sport_key,
+              ev: ev.home_team + " vs " + ev.away_team,
+              roi: Number((((1 / inv) - 1) * 100).toFixed(2)),
+              inv,
+              patas: ks.map(k => ({ res: k, casa: best[k].casa, c: best[k].c }))
             });
           }
         }
-        oportunidades = lista.sort((a, b) => b.rentabilidad_pct - a.rentabilidad_pct).slice(0, 20);
-        renderizar();
+        ops = tmp.sort((a, b) => b.roi - a.roi).slice(0, 20);
+        draw();
       } catch (e) {
-        diag.textContent = `❌ Error de red: ${e.message}`;
+        $("log").textContent = "ERROR RED: " + e.message;
       }
-    }
+    };
 
-    function renderizar() {
-      const box = document.getElementById("lista");
-      const sA = parseFloat(document.getElementById("saldo-betano").value) || 0;
-      const sB = parseFloat(document.getElementById("saldo-betjam").value) || 0;
-      const tope = Math.min(sA, sB);
-      const cap = tope * 2;
-      document.getElementById("viabilidad-msg").innerHTML = `Viable: <strong style="color:#34d399">$${fmt(cap)} CLP</strong> ($${fmt(tope)}/casa)`;
-
-      if (!oportunidades.length) {
-        box.innerHTML = `<div class="card">Presiona <strong>Escanear Ahora</strong> arriba a la derecha para cargar los partidos en vivo.</div>`;
-        return;
-      }
-
-      box.innerHTML = oportunidades.map(op => {
-        const patas = Object.entries(op.mejores).map(([res, info]) => {
-          const m = r500((cap * (1 / info.cuota)) / op.inv_sum);
-          return { res, casa: info.casa, cuota: info.cuota, m, ret: Math.round(m * info.cuota) };
-        });
-        const invTotal = patas.reduce((a, x) => a + x.m, 0);
-        const neto = Math.min(...patas.map(x => x.ret)) - invTotal;
-
-        return `
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <span class="badge ${op.tipo === 'SUREBET' ? 'surebet' : 'matched'}">${op.tipo === 'SUREBET' ? 'SUREBET SEGURA' : 'CRUCE BONO'} · ${op.rentabilidad_pct}%</span>
-                <span class="sport-tag">${op.deporte}</span>
-              </div>
+    draw();
+    if ($("k").value) $("btn-scan").click();
+  </script>
+</body>
+</html>
