@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Radar Arbitraje Chile · Ejecución Rápida</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Radar Arbitraje Chile · Automático</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
     .container { max-width: 960px; margin: 0 auto; }
@@ -24,7 +25,7 @@
     .leg { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #1e293b; }
     .amount { font-size: 1.15rem; font-weight: bold; color: #34d399; margin-top: 4px; }
     .btn { background: #0284c7; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    .btn-go { background: #10b981; color: #064e3b; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.5px; }
+    .btn-go { background: #10b981; color: #064e3b; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 0.95rem; }
     .btn-go:hover { background: #34d399; }
   </style>
 </head>
@@ -33,7 +34,7 @@
     <header>
       <div>
         <h1>Radar Arbitraje Chile · Ordenado por Rentabilidad</h1>
-        <div class="meta" id="status">Sincronizando oportunidades...</div>
+        <div class="meta" id="status">Sincronizando cuotas en vivo...</div>
       </div>
       <button class="btn" onclick="cargar()">Actualizar Radar</button>
     </header>
@@ -47,7 +48,7 @@
         <span style="color:#a855f7;font-weight:bold;">Saldo BetJam:</span>
         <input type="number" id="saldo-betjam" value="5000" step="500" onchange="guardarSaldos()" />
       </div>
-      <div class="meta" id="viabilidad-msg">Operando con tope viable de $5.000 CLP por lado</div>
+      <div class="meta" id="viabilidad-msg">Capital viable actual: $10.000 CLP ($5.000 máx. por casa)</div>
     </div>
 
     <div id="lista"></div>
@@ -59,22 +60,33 @@
     function r500(v) { return Math.max(500, Math.round(v / 500) * 500); }
 
     function guardarSaldos() {
-      const b = document.getElementById("saldo-betano").value;
-      const j = document.getElementById("saldo-betjam").value;
-      localStorage.setItem("saldo_betano", b);
-      localStorage.setItem("saldo_betjam", j);
+      localStorage.setItem("saldo_betano", document.getElementById("saldo-betano").value);
+      localStorage.setItem("saldo_betjam", document.getElementById("saldo-betjam").value);
       renderizar();
     }
 
     function cargarSaldos() {
       if (localStorage.getItem("saldo_betano")) document.getElementById("saldo-betano").value = localStorage.getItem("saldo_betano");
-      if (localStorage.getItem("saldo_betjam")) document.getElementById("saldo-betjam").value = localStorage.getItem("saldo_betjam");
+      if (localStorage.getItem("saldo_betjam")) document.getElementById("saldo_betjam").value = localStorage.getItem("saldo_betjam");
     }
 
-    function ejecutarGo(evento, montoA, montoB) {
-      navigator.clipboard?.writeText(`Evento: ${evento} | Apostar $${montoA} CLP en Betano y $${montoB} CLP en BetJam`);
-      window.open("https://betanosports.com", "_blank");
-      window.open("https://betjam.com", "_blank");
+    function ejecutarGo(evento, deporte, montoA, montoB) {
+      navigator.clipboard?.writeText(`${evento} | Lado A: $${montoA} CLP | Lado B: $${montoB} CLP`);
+      const d = (deporte || "").toLowerCase();
+      let urlBetano = "https://betanosports.com";
+      let urlBetJam = "https://betjam.com";
+      if (d.includes("basketball") || d.includes("nba")) {
+        urlBetano = "https://betanosports.com";
+        urlBetJam = "https://betjam.com";
+      } else if (d.includes("tennis")) {
+        urlBetano = "https://betanosports.com";
+        urlBetJam = "https://betjam.com";
+      } else if (d.includes("hockey") || d.includes("nhl")) {
+        urlBetano = "https://betanosports.com";
+        urlBetJam = "https://betjam.com";
+      }
+      window.open(urlBetano, "_blank");
+      window.open(urlBetJam, "_blank");
     }
 
     function renderizar() {
@@ -87,11 +99,10 @@
       document.getElementById("viabilidad-msg").innerHTML = `Capital viable actual: <strong style="color:#34d399;">$${capitalViable.toLocaleString("es-CL")} CLP</strong> ($${topePorLado.toLocaleString("es-CL")} máx. por casa)`;
 
       if (!datosGlobales || datosGlobales.length === 0) {
-        lista.innerHTML = `<div class="card">No hay oportunidades cargadas aún. Ejecuta el workflow en GitHub Actions para llenar el radar.</div>`;
+        lista.innerHTML = `<div class="card">No se encontraron eventos activos en The Odds API en este barrido.</div>`;
         return;
       }
 
-      // Ordenar siempre por mayor rentabilidad primero
       const ordenadas = [...datosGlobales].sort((a, b) => b.rentabilidad_pct - a.rentabilidad_pct);
 
       lista.innerHTML = ordenadas.map(op => {
@@ -111,7 +122,7 @@
                 <span class="badge ${op.tipo === 'SUREBET' ? 'surebet' : 'matched'}">${op.tipo === 'SUREBET' ? 'SUREBET SEGURA' : 'CRUCE BONO'} · ${op.rentabilidad_pct}%</span>
                 <span class="sport-tag">${op.deporte}</span>
               </div>
-              <button class="btn-go" onclick="ejecutarGo('${op.evento}', ${apuestasAjustadas[0]?.monto_viable || 5000}, ${apuestasAjustadas[1]?.monto_viable || 5000})">¡GO! Apostar</button>
+              <button class="btn-go" onclick="ejecutarGo('${op.evento.replace(/'/g, "")}', '${op.deporte}', ${apuestasAjustadas[0]?.monto_viable || 5000}, ${apuestasAjustadas[1]?.monto_viable || 5000})">¡GO! Apostar</button>
             </div>
             <h3 style="margin:10px 0 4px 0;">${op.evento}</h3>
             <div class="meta">Fecha: ${new Date(op.fecha_utc).toLocaleString("es-CL")} · Inversión viable: <strong>$${invTotal.toLocaleString("es-CL")} CLP</strong> · Resultado neto: <strong style="color:${netoViable >= 0 ? '#34d399' : '#fbbf24'}">$${netoViable.toLocaleString("es-CL")} CLP</strong></div>
@@ -132,13 +143,13 @@
     async function cargar() {
       const status = document.getElementById("status");
       try {
-        const res = await fetch("oportunidades.json?t=" + Date.now());
+        const res = await fetch("oportunidades.json?nocache=" + Date.now(), { cache: "no-store" });
         const data = await res.json();
         datosGlobales = data.oportunidades || [];
         status.textContent = `Último barrido (Chile): ${data.actualizado_chile} · Créditos API: ${data.creditos_api_restantes || 'N/A'}`;
         renderizar();
       } catch (e) {
-        status.textContent = "Esperando ejecución del escáner en GitHub...";
+        status.textContent = "Error leyendo oportunidades.json";
         renderizar();
       }
     }
