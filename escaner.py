@@ -3,7 +3,7 @@ import json
 import requests
 from datetime import datetime, timezone, timedelta
 
-API_KEY = os.environ.get("ODDS_API_KEY")
+API_KEY = (os.environ.get("ODDS_API_KEY") or "").strip()
 PRESUPUESTO_CLP = 90000
 
 def redondear_500(valor):
@@ -14,32 +14,41 @@ def consultar_cuotas():
     matched = []
     creditos_restantes = "N/A"
     diagnostico_api = "OK"
-    
-    if not API_KEY:
-        diagnostico_api = "ERROR: Secreto ODDS_API_KEY vacio o no configurado en este repo"
-        eventos = []
-    else:
-        url = "https://the-odds-api.com"
-        params = {
-            "apiKey": API_KEY.strip(),
-            "regions": "eu,uk",
-            "markets": "h2h",
-            "oddsFormat": "decimal"
-        }
-        try:
-            resp = requests.get(url, params=params, timeout=20)
-            creditos_restantes = resp.headers.get("x-requests-remaining", "N/A")
-            if resp.status_code != 200:
-                diagnostico_api = f"HTTP {resp.status_code}: {resp.text[:120]}"
-                eventos = []
-            else:
-                eventos = resp.json()
-                diagnostico_api = f"HTTP 200 · {len(eventos)} partidos recibidos"
-        except Exception as e:
-            diagnostico_api = f"Excepcion: {str(e)[:120]}"
-            eventos = []
+    eventos_totales = []
 
-    for ev in eventos:
+    if not API_KEY:
+        diagnostico_api = "ERROR: Falta ODDS_API_KEY"
+    else:
+        try:
+            r_sports = requests.get(
+                "https://the-odds-api.com",
+                params={"apiKey": API_KEY},
+                timeout=15
+            )
+            creditos_restantes = r_sports.headers.get("x-requests-remaining", "N/A")
+            if r_sports.status_code != 200 or not r_sports.text.strip():
+                diagnostico_api = f"Error deportes HTTP {r_sports.status_code}"
+            else:
+                activos = [s["key"] for s in r_sports.json() if not s.get("has_outrights")][:4]
+                for sport_key in activos:
+                    r_odds = requests.get(
+                        f"https://the-odds-api.com{sport_key}/odds/",
+                        params={
+                            "apiKey": API_KEY,
+                            "regions": "eu,uk,us",
+                            "markets": "h2h",
+                            "oddsFormat": "decimal"
+                        },
+                        timeout=15
+                    )
+                    creditos_restantes = r_odds.headers.get("x-requests-remaining", creditos_restantes)
+                    if r_odds.status_code == 200 and r_odds.text.strip():
+                        eventos_totales.extend(r_odds.json())
+                diagnostico_api = f"OK · {len(activos)} ligas · {len(eventos_totales)} partidos"
+        except Exception as e:
+            diagnostico_api = f"Error red: {str(e)[:100]}"
+
+    for ev in eventos_totales:
         deporte = ev.get("sport_title", ev.get("sport_key", "Deporte"))
         home = ev.get("home_team")
         away = ev.get("away_team")
@@ -72,7 +81,6 @@ def consultar_cuotas():
                 detalles.append({
                     "resultado": resultado,
                     "casa": info["casa"],
-                    "cuota": info["casa"],
                     "cuota": info["cuota"],
                     "apuesta_clp": stake,
                     "retorno_clp": int(stake * info["cuota"])
@@ -91,7 +99,7 @@ def consultar_cuotas():
                     "apuestas": detalles
                 })
 
-        elif inv_sum <= 1.12:
+        elif inv_sum <= 1.15:
             detalles = []
             total_real = 0
             for resultado, info in mejores.items():
