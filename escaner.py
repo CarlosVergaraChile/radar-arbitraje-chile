@@ -65,6 +65,7 @@ def consultar_cuotas():
                 detalles.append({
                     "resultado": resultado,
                     "casa": info["casa"],
+                    "cuota": info["casa"],
                     "cuota": info["cuota"],
                     "apuesta_clp": stake,
                     "retorno_clp": int(stake * info["cuota"])
