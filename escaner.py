@@ -65,7 +65,6 @@ def consultar_cuotas():
                 detalles.append({
                     "resultado": resultado,
                     "casa": info["casa"],
-                    "cuota": info["casa"],
                     "cuota": info["cuota"],
                     "apuesta_clp": stake,
                     "retorno_clp": int(stake * info["cuota"])
@@ -84,7 +83,7 @@ def consultar_cuotas():
                     "apuestas": detalles
                 })
 
-        elif inv_sum <= 1.045:
+        elif inv_sum <= 1.08:
             detalles = []
             total_real = 0
             for resultado, info in mejores.items():
