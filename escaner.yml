@@ -35,11 +35,18 @@ jobs:
           git add oportunidades.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "Actualiza oportunidades" && git push)
 
-      - name: Preparar carpeta de despliegue
+      - name: Preparar carpeta sin cache
         run: |
           mkdir -p dist
           cp index.html dist/
           cp oportunidades.json dist/
+          cat << 'EOF' > dist/.htaccess
+          <IfModule mod_headers.c>
+            Header set Cache-Control "no-cache, no-store, must-revalidate"
+            Header set Pragma "no-cache"
+            Header set Expires 0
+          </IfModule>
+          EOF
 
       - name: Publicar en carlosvergaradelrio.online/apuestas
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
