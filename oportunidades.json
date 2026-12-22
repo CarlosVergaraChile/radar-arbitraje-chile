@@ -1,83 +1,31 @@
 {
-  "actualizado_chile": "2026-12-22 03:19:34",
-  "creditos_api_restantes": "377 | OK · 2 ligas · 18 partidos",
+  "actualizado_chile": "2026-12-22 17:18:29",
+  "creditos_api_restantes": "373 | OK · 2 ligas · 17 partidos",
   "presupuesto_base_clp": 10000,
-  "total_oportunidades": 18,
+  "total_oportunidades": 13,
   "oportunidades": [
     {
-      "id": "dfd908bad3a3bfcae9e08bf128273b18",
+      "id": "579feb8412bfc62b1689f8f81b86796d",
       "deporte": "NBA",
-      "evento": "Los Angeles Lakers vs Philadelphia 76ers",
-      "fecha_utc": "2026-12-25T22:00:00Z",
-      "rentabilidad_pct": 23.07,
+      "evento": "Golden State Warriors vs Dallas Mavericks",
+      "fecha_utc": "2026-12-23T03:40:00Z",
+      "rentabilidad_pct": 8.67,
       "inversion_clp": 10000,
-      "ganancia_neta_clp": 2155,
+      "ganancia_neta_clp": 350,
       "apuestas": [
         {
-          "resultado": "Los Angeles Lakers",
-          "casa": "GTbets",
-          "cuota": 1.87,
-          "apuesta_clp": 6500,
-          "retorno_clp": 12155
-        },
-        {
-          "resultado": "Philadelphia 76ers",
-          "casa": "1xBet",
-          "cuota": 3.6,
-          "apuesta_clp": 3500,
-          "retorno_clp": 12600
-        }
-      ],
-      "tipo": "SUREBET"
-    },
-    {
-      "id": "2b7218aa25cf98318a40e6f2469a5c5d",
-      "deporte": "NBA",
-      "evento": "Minnesota Timberwolves vs Oklahoma City Thunder",
-      "fecha_utc": "2026-12-26T01:00:00Z",
-      "rentabilidad_pct": 18.74,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": 1750,
-      "apuestas": [
-        {
-          "resultado": "Minnesota Timberwolves",
-          "casa": "GTbets",
-          "cuota": 2.35,
-          "apuesta_clp": 5000,
-          "retorno_clp": 11750
-        },
-        {
-          "resultado": "Oklahoma City Thunder",
-          "casa": "LiveScore Bet",
-          "cuota": 2.4,
-          "apuesta_clp": 5000,
-          "retorno_clp": 12000
-        }
-      ],
-      "tipo": "SUREBET"
-    },
-    {
-      "id": "a6555e8b7252dfb32f1817fc8c59ad83",
-      "deporte": "NBA",
-      "evento": "New York Knicks vs San Antonio Spurs",
-      "fecha_utc": "2026-12-25T17:00:00Z",
-      "rentabilidad_pct": 1.92,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": 80,
-      "apuestas": [
-        {
-          "resultado": "New York Knicks",
-          "casa": "Betfair",
-          "cuota": 2.24,
+          "resultado": "Dallas Mavericks",
+          "casa": "Unibet (SE)",
+          "cuota": 2.3,
           "apuesta_clp": 4500,
-          "retorno_clp": 10080
+          "retorno_clp": 10350
         },
         {
-          "resultado": "San Antonio Spurs",
-          "casa": "GTbets",
-          "cuota": 1.87,
+          "resultado": "Golden State Warriors",
+          "casa": "Betfair",
+          "cuota": 2.06,
           "apuesta_clp": 5500,
-          "retorno_clp": 10285
+          "retorno_clp": 11330
         }
       ],
       "tipo": "SUREBET"
@@ -87,49 +35,23 @@
       "deporte": "NBA",
       "evento": "Golden State Warriors vs Denver Nuggets",
       "fecha_utc": "2026-12-26T03:30:00Z",
-      "rentabilidad_pct": 2.8,
+      "rentabilidad_pct": 1.18,
       "inversion_clp": 10000,
       "ganancia_neta_clp": -150,
       "apuestas": [
         {
           "resultado": "Denver Nuggets",
-          "casa": "1xBet",
+          "casa": "LiveScore Bet",
           "cuota": 1.97,
           "apuesta_clp": 5000,
           "retorno_clp": 9850
         },
         {
           "resultado": "Golden State Warriors",
-          "casa": "GTbets",
-          "cuota": 2.15,
+          "casa": "Smarkets",
+          "cuota": 2.08,
           "apuesta_clp": 5000,
-          "retorno_clp": 10750
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
-      "id": "579feb8412bfc62b1689f8f81b86796d",
-      "deporte": "NBA",
-      "evento": "Golden State Warriors vs Dallas Mavericks",
-      "fecha_utc": "2026-12-23T03:40:00Z",
-      "rentabilidad_pct": 0.88,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": -320,
-      "apuestas": [
-        {
-          "resultado": "Dallas Mavericks",
-          "casa": "1xBet",
-          "cuota": 2.42,
-          "apuesta_clp": 4000,
-          "retorno_clp": 9680
-        },
-        {
-          "resultado": "Golden State Warriors",
-          "casa": "Betfair",
-          "cuota": 1.73,
-          "apuesta_clp": 6000,
-          "retorno_clp": 10380
+          "retorno_clp": 10400
         }
       ],
       "tipo": "MATCHED_BETTING"
@@ -139,23 +61,75 @@
       "deporte": "NBA",
       "evento": "Oklahoma City Thunder vs Detroit Pistons",
       "fecha_utc": "2026-12-23T01:10:00Z",
-      "rentabilidad_pct": -0.55,
+      "rentabilidad_pct": 0.75,
       "inversion_clp": 10000,
-      "ganancia_neta_clp": -265,
+      "ganancia_neta_clp": -400,
       "apuestas": [
         {
           "resultado": "Detroit Pistons",
-          "casa": "1xBet",
-          "cuota": 2.27,
-          "apuesta_clp": 4500,
-          "retorno_clp": 10215
+          "casa": "Unibet (SE)",
+          "cuota": 2.12,
+          "apuesta_clp": 5000,
+          "retorno_clp": 10600
         },
         {
           "resultado": "Oklahoma City Thunder",
-          "casa": "BetOnline.ag",
-          "cuota": 1.77,
-          "apuesta_clp": 5500,
-          "retorno_clp": 9735
+          "casa": "Betfair",
+          "cuota": 1.92,
+          "apuesta_clp": 5000,
+          "retorno_clp": 9600
+        }
+      ],
+      "tipo": "MATCHED_BETTING"
+    },
+    {
+      "id": "a6555e8b7252dfb32f1817fc8c59ad83",
+      "deporte": "NBA",
+      "evento": "New York Knicks vs San Antonio Spurs",
+      "fecha_utc": "2026-12-25T17:00:00Z",
+      "rentabilidad_pct": 0.39,
+      "inversion_clp": 10000,
+      "ganancia_neta_clp": -40,
+      "apuestas": [
+        {
+          "resultado": "New York Knicks",
+          "casa": "Smarkets",
+          "cuota": 2.54,
+          "apuesta_clp": 4000,
+          "retorno_clp": 10160
+        },
+        {
+          "resultado": "San Antonio Spurs",
+          "casa": "Unibet (SE)",
+          "cuota": 1.66,
+          "apuesta_clp": 6000,
+          "retorno_clp": 9960
+        }
+      ],
+      "tipo": "MATCHED_BETTING"
+    },
+    {
+      "id": "2b7218aa25cf98318a40e6f2469a5c5d",
+      "deporte": "NBA",
+      "evento": "Minnesota Timberwolves vs Oklahoma City Thunder",
+      "fecha_utc": "2026-12-26T01:00:00Z",
+      "rentabilidad_pct": 0.01,
+      "inversion_clp": 10000,
+      "ganancia_neta_clp": -200,
+      "apuestas": [
+        {
+          "resultado": "Minnesota Timberwolves",
+          "casa": "Smarkets",
+          "cuota": 1.69,
+          "apuesta_clp": 6000,
+          "retorno_clp": 10140
+        },
+        {
+          "resultado": "Oklahoma City Thunder",
+          "casa": "Unibet (SE)",
+          "cuota": 2.45,
+          "apuesta_clp": 4000,
+          "retorno_clp": 9800
         }
       ],
       "tipo": "MATCHED_BETTING"
@@ -165,23 +139,49 @@
       "deporte": "NBA",
       "evento": "Washington Wizards vs Toronto Raptors",
       "fecha_utc": "2026-12-23T00:10:00Z",
-      "rentabilidad_pct": -0.56,
+      "rentabilidad_pct": -0.3,
       "inversion_clp": 10000,
-      "ganancia_neta_clp": -300,
+      "ganancia_neta_clp": -250,
       "apuestas": [
         {
           "resultado": "Toronto Raptors",
-          "casa": "Smarkets",
+          "casa": "Matchbook",
           "cuota": 2.04,
           "apuesta_clp": 5000,
           "retorno_clp": 10200
         },
         {
           "resultado": "Washington Wizards",
-          "casa": "Betfair",
-          "cuota": 1.94,
+          "casa": "Smarkets",
+          "cuota": 1.95,
           "apuesta_clp": 5000,
-          "retorno_clp": 9700
+          "retorno_clp": 9750
+        }
+      ],
+      "tipo": "MATCHED_BETTING"
+    },
+    {
+      "id": "dfd908bad3a3bfcae9e08bf128273b18",
+      "deporte": "NBA",
+      "evento": "Los Angeles Lakers vs Philadelphia 76ers",
+      "fecha_utc": "2026-12-25T22:00:00Z",
+      "rentabilidad_pct": -0.41,
+      "inversion_clp": 10000,
+      "ganancia_neta_clp": -200,
+      "apuestas": [
+        {
+          "resultado": "Los Angeles Lakers",
+          "casa": "Smarkets",
+          "cuota": 1.4,
+          "apuesta_clp": 7000,
+          "retorno_clp": 9800
+        },
+        {
+          "resultado": "Philadelphia 76ers",
+          "casa": "GTbets",
+          "cuota": 3.45,
+          "apuesta_clp": 3000,
+          "retorno_clp": 10350
         }
       ],
       "tipo": "MATCHED_BETTING"
@@ -191,23 +191,23 @@
       "deporte": "NBA",
       "evento": "Boston Celtics vs Miami Heat",
       "fecha_utc": "2026-12-25T19:30:00Z",
-      "rentabilidad_pct": -0.7,
+      "rentabilidad_pct": -0.89,
       "inversion_clp": 10000,
-      "ganancia_neta_clp": -185,
+      "ganancia_neta_clp": -380,
       "apuestas": [
         {
           "resultado": "Boston Celtics",
-          "casa": "GTbets",
-          "cuota": 1.51,
+          "casa": "Smarkets",
+          "cuota": 1.48,
           "apuesta_clp": 6500,
-          "retorno_clp": 9815
+          "retorno_clp": 9620
         },
         {
           "resultado": "Miami Heat",
-          "casa": "LiveScore Bet",
-          "cuota": 2.9,
+          "casa": "Unibet (SE)",
+          "cuota": 3.0,
           "apuesta_clp": 3500,
-          "retorno_clp": 10150
+          "retorno_clp": 10500
         }
       ],
       "tipo": "MATCHED_BETTING"
@@ -217,23 +217,23 @@
       "deporte": "Basketball Euroleague",
       "evento": "KK Crvena zvezda vs Saski Baskonia",
       "fecha_utc": "2026-12-23T19:00:00Z",
-      "rentabilidad_pct": -5.06,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": -2500,
+      "rentabilidad_pct": -6.41,
+      "inversion_clp": 9500,
+      "ganancia_neta_clp": -2000,
       "apuestas": [
         {
           "resultado": "KK Crvena zvezda",
-          "casa": "Ladbrokes",
+          "casa": "1xBet",
           "cuota": 1.3,
-          "apuesta_clp": 7500,
-          "retorno_clp": 9750
+          "apuesta_clp": 7000,
+          "retorno_clp": 9100
         },
         {
           "resultado": "Saski Baskonia",
           "casa": "Winamax (DE)",
-          "cuota": 4.6,
+          "cuota": 4.3,
           "apuesta_clp": 2000,
-          "retorno_clp": 9200
+          "retorno_clp": 8600
         },
         {
           "resultado": "Draw",
@@ -246,242 +246,11 @@
       "tipo": "MATCHED_BETTING"
     },
     {
-      "id": "b2e91ecafe82090962e66a687c054999",
-      "deporte": "Basketball Euroleague",
-      "evento": "Virtus Segafredo Bologna vs Real Madrid",
-      "fecha_utc": "2026-12-22T19:30:00Z",
-      "rentabilidad_pct": -6.85,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": -3500,
-      "apuestas": [
-        {
-          "resultado": "Real Madrid",
-          "casa": "Ladbrokes",
-          "cuota": 1.57,
-          "apuesta_clp": 6000,
-          "retorno_clp": 9420
-        },
-        {
-          "resultado": "Virtus Segafredo Bologna",
-          "casa": "Betfair",
-          "cuota": 2.78,
-          "apuesta_clp": 3500,
-          "retorno_clp": 9730
-        },
-        {
-          "resultado": "Draw",
-          "casa": "Ladbrokes",
-          "cuota": 13.0,
-          "apuesta_clp": 500,
-          "retorno_clp": 6500
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
-      "id": "fefcc68daf077b1c22ba86778802d7a4",
-      "deporte": "Basketball Euroleague",
-      "evento": "FC Bayern München vs Olympiacos",
-      "fecha_utc": "2026-12-22T19:00:00Z",
-      "rentabilidad_pct": -7.58,
-      "inversion_clp": 9500,
-      "ganancia_neta_clp": -3000,
-      "apuestas": [
-        {
-          "resultado": "FC Bayern München",
-          "casa": "Betfair",
-          "cuota": 3.5,
-          "apuesta_clp": 2500,
-          "retorno_clp": 8750
-        },
-        {
-          "resultado": "Olympiacos",
-          "casa": "1xBet",
-          "cuota": 1.39,
-          "apuesta_clp": 6500,
-          "retorno_clp": 9035
-        },
-        {
-          "resultado": "Draw",
-          "casa": "Ladbrokes",
-          "cuota": 13.0,
-          "apuesta_clp": 500,
-          "retorno_clp": 6500
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
-      "id": "b48e8349e06cffe540043192e4c7feff",
-      "deporte": "Basketball Euroleague",
-      "evento": "Maccabi Tel Aviv vs Anadolu Efes",
-      "fecha_utc": "2026-12-23T19:05:00Z",
-      "rentabilidad_pct": -7.68,
-      "inversion_clp": 10500,
-      "ganancia_neta_clp": -1205,
-      "apuestas": [
-        {
-          "resultado": "Anadolu Efes",
-          "casa": "Ladbrokes",
-          "cuota": 2.45,
-          "apuesta_clp": 4000,
-          "retorno_clp": 9800
-        },
-        {
-          "resultado": "Maccabi Tel Aviv",
-          "casa": "1xBet",
-          "cuota": 1.69,
-          "apuesta_clp": 5500,
-          "retorno_clp": 9295
-        },
-        {
-          "resultado": "Draw",
-          "casa": "Ladbrokes",
-          "cuota": 12.0,
-          "apuesta_clp": 1000,
-          "retorno_clp": 12000
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
-      "id": "7d7ff9b58a987edf730a121291b703f5",
-      "deporte": "Basketball Euroleague",
-      "evento": "Beşiktaş J.K. vs Fenerbahce SK",
-      "fecha_utc": "2026-12-22T17:00:00Z",
-      "rentabilidad_pct": -7.74,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": -3500,
-      "apuestas": [
-        {
-          "resultado": "Beşiktaş J.K.",
-          "casa": "Betfair",
-          "cuota": 3.25,
-          "apuesta_clp": 3000,
-          "retorno_clp": 9750
-        },
-        {
-          "resultado": "Fenerbahce SK",
-          "casa": "1xBet",
-          "cuota": 1.43,
-          "apuesta_clp": 6500,
-          "retorno_clp": 9295
-        },
-        {
-          "resultado": "Draw",
-          "casa": "Ladbrokes",
-          "cuota": 13.0,
-          "apuesta_clp": 500,
-          "retorno_clp": 6500
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
-      "id": "2fbae628a66caa775c7c0f9056723adc",
-      "deporte": "Basketball Euroleague",
-      "evento": "Hapoel Tel Aviv vs KK Partizan NIS",
-      "fecha_utc": "2026-12-22T18:45:00Z",
-      "rentabilidad_pct": -7.91,
-      "inversion_clp": 9500,
-      "ganancia_neta_clp": -3000,
-      "apuestas": [
-        {
-          "resultado": "Hapoel Tel Aviv",
-          "casa": "1xBet",
-          "cuota": 1.48,
-          "apuesta_clp": 6000,
-          "retorno_clp": 8880
-        },
-        {
-          "resultado": "KK Partizan NIS",
-          "casa": "Betfair",
-          "cuota": 3.0,
-          "apuesta_clp": 3000,
-          "retorno_clp": 9000
-        },
-        {
-          "resultado": "Draw",
-          "casa": "Ladbrokes",
-          "cuota": 13.0,
-          "apuesta_clp": 500,
-          "retorno_clp": 6500
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
-      "id": "862eccca9db3c338a499e5916b1d19ea",
-      "deporte": "Basketball Euroleague",
-      "evento": "ASVEL Lyon Villeurbanne vs FC Barcelona Bàsquet",
-      "fecha_utc": "2026-12-22T19:00:00Z",
-      "rentabilidad_pct": -8.54,
-      "inversion_clp": 10500,
-      "ganancia_neta_clp": -1120,
-      "apuestas": [
-        {
-          "resultado": "ASVEL Lyon Villeurbanne",
-          "casa": "Smarkets",
-          "cuota": 2.68,
-          "apuesta_clp": 3500,
-          "retorno_clp": 9380
-        },
-        {
-          "resultado": "FC Barcelona Bàsquet",
-          "casa": "Ladbrokes",
-          "cuota": 1.57,
-          "apuesta_clp": 6000,
-          "retorno_clp": 9420
-        },
-        {
-          "resultado": "Draw",
-          "casa": "Ladbrokes",
-          "cuota": 12.0,
-          "apuesta_clp": 1000,
-          "retorno_clp": 12000
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
-      "id": "2a5d8e5f45c66e05e35455d5727d5b50",
-      "deporte": "Basketball Euroleague",
-      "evento": "Pallacanestro Olimpia Milano vs Paris Basketball",
-      "fecha_utc": "2026-12-23T19:30:00Z",
-      "rentabilidad_pct": -8.74,
-      "inversion_clp": 10500,
-      "ganancia_neta_clp": -1150,
-      "apuestas": [
-        {
-          "resultado": "Pallacanestro Olimpia Milano",
-          "casa": "888sport",
-          "cuota": 1.7,
-          "apuesta_clp": 5500,
-          "retorno_clp": 9350
-        },
-        {
-          "resultado": "Paris Basketball",
-          "casa": "Winamax (DE)",
-          "cuota": 2.4,
-          "apuesta_clp": 4000,
-          "retorno_clp": 9600
-        },
-        {
-          "resultado": "Draw",
-          "casa": "Ladbrokes",
-          "cuota": 11.0,
-          "apuesta_clp": 1000,
-          "retorno_clp": 11000
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
       "id": "e60a9e243e59673a6ae00d21b177e423",
       "deporte": "Basketball Euroleague",
       "evento": "Dubai Basketball vs Panathinaikos",
       "fecha_utc": "2026-12-23T16:00:00Z",
-      "rentabilidad_pct": -9.09,
+      "rentabilidad_pct": -7.87,
       "inversion_clp": 10000,
       "ganancia_neta_clp": -1000,
       "apuestas": [
@@ -495,9 +264,9 @@
         {
           "resultado": "Panathinaikos",
           "casa": "Betfair",
-          "cuota": 2.0,
+          "cuota": 2.06,
           "apuesta_clp": 4500,
-          "retorno_clp": 9000
+          "retorno_clp": 9270
         },
         {
           "resultado": "Draw",
@@ -510,13 +279,46 @@
       "tipo": "MATCHED_BETTING"
     },
     {
+      "id": "b48e8349e06cffe540043192e4c7feff",
+      "deporte": "Basketball Euroleague",
+      "evento": "Maccabi Tel Aviv vs Anadolu Efes",
+      "fecha_utc": "2026-12-23T19:05:00Z",
+      "rentabilidad_pct": -8.67,
+      "inversion_clp": 10000,
+      "ganancia_neta_clp": -1080,
+      "apuestas": [
+        {
+          "resultado": "Anadolu Efes",
+          "casa": "Ladbrokes",
+          "cuota": 1.8,
+          "apuesta_clp": 5000,
+          "retorno_clp": 9000
+        },
+        {
+          "resultado": "Maccabi Tel Aviv",
+          "casa": "Unibet (SE)",
+          "cuota": 2.23,
+          "apuesta_clp": 4000,
+          "retorno_clp": 8920
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Ladbrokes",
+          "cuota": 11.0,
+          "apuesta_clp": 1000,
+          "retorno_clp": 11000
+        }
+      ],
+      "tipo": "MATCHED_BETTING"
+    },
+    {
       "id": "96aba148fffa0868573aac962fceef19",
       "deporte": "Basketball Euroleague",
       "evento": "Žalgiris vs Valencia Basket",
       "fecha_utc": "2026-12-23T18:00:00Z",
-      "rentabilidad_pct": -9.96,
+      "rentabilidad_pct": -8.78,
       "inversion_clp": 10500,
-      "ganancia_neta_clp": -1300,
+      "ganancia_neta_clp": -1050,
       "apuestas": [
         {
           "resultado": "Valencia Basket",
@@ -527,10 +329,10 @@
         },
         {
           "resultado": "Žalgiris",
-          "casa": "1xBet",
-          "cuota": 1.84,
+          "casa": "Smarkets",
+          "cuota": 1.89,
           "apuesta_clp": 5000,
-          "retorno_clp": 9200
+          "retorno_clp": 9450
         },
         {
           "resultado": "Draw",
@@ -538,6 +340,39 @@
           "cuota": 11.0,
           "apuesta_clp": 1000,
           "retorno_clp": 11000
+        }
+      ],
+      "tipo": "MATCHED_BETTING"
+    },
+    {
+      "id": "2a5d8e5f45c66e05e35455d5727d5b50",
+      "deporte": "Basketball Euroleague",
+      "evento": "Pallacanestro Olimpia Milano vs Paris Basketball",
+      "fecha_utc": "2026-12-23T19:30:00Z",
+      "rentabilidad_pct": -8.92,
+      "inversion_clp": 10500,
+      "ganancia_neta_clp": -1330,
+      "apuestas": [
+        {
+          "resultado": "Pallacanestro Olimpia Milano",
+          "casa": "Betfair",
+          "cuota": 1.58,
+          "apuesta_clp": 6000,
+          "retorno_clp": 9480
+        },
+        {
+          "resultado": "Paris Basketball",
+          "casa": "Betfair",
+          "cuota": 2.62,
+          "apuesta_clp": 3500,
+          "retorno_clp": 9170
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Ladbrokes",
+          "cuota": 12.0,
+          "apuesta_clp": 1000,
+          "retorno_clp": 12000
         }
       ],
       "tipo": "MATCHED_BETTING"
