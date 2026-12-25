@@ -1,6 +1,6 @@
 {
-  "actualizado_chile": "2026-12-24 16:52:38",
-  "creditos_api_restantes": "357 | OK · 2 ligas · 10 partidos",
+  "actualizado_chile": "2026-12-24 21:00:14",
+  "creditos_api_restantes": "353 | OK · 2 ligas · 10 partidos",
   "presupuesto_base_clp": 10000,
   "total_oportunidades": 10,
   "oportunidades": [
@@ -9,13 +9,13 @@
       "deporte": "NBA",
       "evento": "Golden State Warriors vs Denver Nuggets",
       "fecha_utc": "2026-12-26T03:30:00Z",
-      "rentabilidad_pct": 1.38,
+      "rentabilidad_pct": 1.84,
       "inversion_clp": 10000,
       "ganancia_neta_clp": 20,
       "apuestas": [
         {
           "resultado": "Denver Nuggets",
-          "casa": "888sport",
+          "casa": "BetOnline.ag",
           "cuota": 1.67,
           "apuesta_clp": 6000,
           "retorno_clp": 10020
@@ -23,9 +23,9 @@
         {
           "resultado": "Golden State Warriors",
           "casa": "1xBet",
-          "cuota": 2.58,
+          "cuota": 2.61,
           "apuesta_clp": 4000,
-          "retorno_clp": 10320
+          "retorno_clp": 10440
         }
       ],
       "tipo": "SUREBET"
@@ -57,20 +57,72 @@
       "tipo": "MATCHED_BETTING"
     },
     {
+      "id": "2b7218aa25cf98318a40e6f2469a5c5d",
+      "deporte": "NBA",
+      "evento": "Minnesota Timberwolves vs Oklahoma City Thunder",
+      "fecha_utc": "2026-12-26T01:00:00Z",
+      "rentabilidad_pct": 0.15,
+      "inversion_clp": 10000,
+      "ganancia_neta_clp": -95,
+      "apuestas": [
+        {
+          "resultado": "Minnesota Timberwolves",
+          "casa": "Matchbook",
+          "cuota": 1.55,
+          "apuesta_clp": 6500,
+          "retorno_clp": 10075
+        },
+        {
+          "resultado": "Oklahoma City Thunder",
+          "casa": "BetOnline.ag",
+          "cuota": 2.83,
+          "apuesta_clp": 3500,
+          "retorno_clp": 9905
+        }
+      ],
+      "tipo": "MATCHED_BETTING"
+    },
+    {
+      "id": "dfd908bad3a3bfcae9e08bf128273b18",
+      "deporte": "NBA",
+      "evento": "Los Angeles Lakers vs Philadelphia 76ers",
+      "fecha_utc": "2026-12-25T22:00:00Z",
+      "rentabilidad_pct": -0.2,
+      "inversion_clp": 10000,
+      "ganancia_neta_clp": -80,
+      "apuestas": [
+        {
+          "resultado": "Los Angeles Lakers",
+          "casa": "888sport",
+          "cuota": 1.67,
+          "apuesta_clp": 6000,
+          "retorno_clp": 10020
+        },
+        {
+          "resultado": "Philadelphia 76ers",
+          "casa": "Betfair",
+          "cuota": 2.48,
+          "apuesta_clp": 4000,
+          "retorno_clp": 9920
+        }
+      ],
+      "tipo": "MATCHED_BETTING"
+    },
+    {
       "id": "d60e7fc0690e4dff121a086395e24de4",
       "deporte": "NBA",
       "evento": "Boston Celtics vs Miami Heat",
       "fecha_utc": "2026-12-25T19:30:00Z",
-      "rentabilidad_pct": 0.55,
+      "rentabilidad_pct": -0.35,
       "inversion_clp": 10000,
-      "ganancia_neta_clp": -250,
+      "ganancia_neta_clp": -380,
       "apuestas": [
         {
           "resultado": "Boston Celtics",
-          "casa": "Betfair Sportsbook",
-          "cuota": 1.5,
+          "casa": "Betfair",
+          "cuota": 1.48,
           "apuesta_clp": 6500,
-          "retorno_clp": 9750
+          "retorno_clp": 9620
         },
         {
           "resultado": "Miami Heat",
@@ -83,79 +135,27 @@
       "tipo": "MATCHED_BETTING"
     },
     {
-      "id": "dfd908bad3a3bfcae9e08bf128273b18",
-      "deporte": "NBA",
-      "evento": "Los Angeles Lakers vs Philadelphia 76ers",
-      "fecha_utc": "2026-12-25T22:00:00Z",
-      "rentabilidad_pct": 0.12,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": 0,
-      "apuestas": [
-        {
-          "resultado": "Los Angeles Lakers",
-          "casa": "888sport",
-          "cuota": 1.67,
-          "apuesta_clp": 6000,
-          "retorno_clp": 10020
-        },
-        {
-          "resultado": "Philadelphia 76ers",
-          "casa": "Betfair",
-          "cuota": 2.5,
-          "apuesta_clp": 4000,
-          "retorno_clp": 10000
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
       "id": "a6555e8b7252dfb32f1817fc8c59ad83",
       "deporte": "NBA",
       "evento": "New York Knicks vs San Antonio Spurs",
       "fecha_utc": "2026-12-25T17:00:00Z",
-      "rentabilidad_pct": -0.23,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": -200,
-      "apuestas": [
-        {
-          "resultado": "New York Knicks",
-          "casa": "Matchbook",
-          "cuota": 2.8,
-          "apuesta_clp": 3500,
-          "retorno_clp": 9800
-        },
-        {
-          "resultado": "San Antonio Spurs",
-          "casa": "Betfair",
-          "cuota": 1.55,
-          "apuesta_clp": 6500,
-          "retorno_clp": 10075
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
-      "id": "2b7218aa25cf98318a40e6f2469a5c5d",
-      "deporte": "NBA",
-      "evento": "Minnesota Timberwolves vs Oklahoma City Thunder",
-      "fecha_utc": "2026-12-26T01:00:00Z",
-      "rentabilidad_pct": -0.24,
+      "rentabilidad_pct": -0.7,
       "inversion_clp": 10000,
       "ganancia_neta_clp": -185,
       "apuestas": [
         {
-          "resultado": "Minnesota Timberwolves",
-          "casa": "Unibet (SE)",
+          "resultado": "New York Knicks",
+          "casa": "1xBet",
+          "cuota": 2.9,
+          "apuesta_clp": 3500,
+          "retorno_clp": 10150
+        },
+        {
+          "resultado": "San Antonio Spurs",
+          "casa": "Betfair",
           "cuota": 1.51,
           "apuesta_clp": 6500,
           "retorno_clp": 9815
-        },
-        {
-          "resultado": "Oklahoma City Thunder",
-          "casa": "Betfair",
-          "cuota": 2.94,
-          "apuesta_clp": 3500,
-          "retorno_clp": 10290
         }
       ],
       "tipo": "MATCHED_BETTING"
