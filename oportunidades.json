@@ -1,17 +1,17 @@
 {
-  "actualizado_chile": "2026-12-25 16:41:06",
-  "creditos_api_restantes": "349 | OK · 2 ligas · 15 partidos",
+  "actualizado_chile": "2026-12-25 20:49:58",
+  "creditos_api_restantes": "345 | OK · 2 ligas · 13 partidos",
   "presupuesto_base_clp": 10000,
-  "total_oportunidades": 14,
+  "total_oportunidades": 12,
   "oportunidades": [
     {
       "id": "b300497fe14bab13c503f9fd2dab7dc0",
       "deporte": "Basketball Euroleague",
       "evento": "Saski Baskonia vs Valencia Basket",
       "fecha_utc": "2026-12-29T19:30:00Z",
-      "rentabilidad_pct": 1.32,
+      "rentabilidad_pct": 0.88,
       "inversion_clp": 10000,
-      "ganancia_neta_clp": -55,
+      "ganancia_neta_clp": -120,
       "apuestas": [
         {
           "resultado": "Saski Baskonia",
@@ -23,61 +23,9 @@
         {
           "resultado": "Valencia Basket",
           "casa": "Betfair",
-          "cuota": 1.53,
+          "cuota": 1.52,
           "apuesta_clp": 6500,
-          "retorno_clp": 9945
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
-      "id": "d60e7fc0690e4dff121a086395e24de4",
-      "deporte": "NBA",
-      "evento": "Boston Celtics vs Miami Heat",
-      "fecha_utc": "2026-12-25T19:47:00Z",
-      "rentabilidad_pct": 0.69,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": -550,
-      "apuestas": [
-        {
-          "resultado": "Boston Celtics",
-          "casa": "Unibet (SE)",
-          "cuota": 1.48,
-          "apuesta_clp": 7000,
-          "retorno_clp": 10360
-        },
-        {
-          "resultado": "Miami Heat",
-          "casa": "Betano (UK)",
-          "cuota": 3.15,
-          "apuesta_clp": 3000,
-          "retorno_clp": 9450
-        }
-      ],
-      "tipo": "MATCHED_BETTING"
-    },
-    {
-      "id": "dfd908bad3a3bfcae9e08bf128273b18",
-      "deporte": "NBA",
-      "evento": "Los Angeles Lakers vs Philadelphia 76ers",
-      "fecha_utc": "2026-12-25T22:00:00Z",
-      "rentabilidad_pct": 0.02,
-      "inversion_clp": 10000,
-      "ganancia_neta_clp": -450,
-      "apuestas": [
-        {
-          "resultado": "Los Angeles Lakers",
-          "casa": "888sport",
-          "cuota": 1.91,
-          "apuesta_clp": 5000,
-          "retorno_clp": 9550
-        },
-        {
-          "resultado": "Philadelphia 76ers",
-          "casa": "Betfair",
-          "cuota": 2.1,
-          "apuesta_clp": 5000,
-          "retorno_clp": 10500
+          "retorno_clp": 9880
         }
       ],
       "tipo": "MATCHED_BETTING"
@@ -86,24 +34,24 @@
       "id": "2b7218aa25cf98318a40e6f2469a5c5d",
       "deporte": "NBA",
       "evento": "Minnesota Timberwolves vs Oklahoma City Thunder",
-      "fecha_utc": "2026-12-26T01:00:00Z",
-      "rentabilidad_pct": -0.48,
+      "fecha_utc": "2026-12-26T01:10:00Z",
+      "rentabilidad_pct": 0.19,
       "inversion_clp": 10000,
-      "ganancia_neta_clp": -690,
+      "ganancia_neta_clp": -220,
       "apuestas": [
         {
           "resultado": "Minnesota Timberwolves",
           "casa": "Betfair",
-          "cuota": 1.59,
-          "apuesta_clp": 6500,
-          "retorno_clp": 10335
+          "cuota": 1.63,
+          "apuesta_clp": 6000,
+          "retorno_clp": 9780
         },
         {
           "resultado": "Oklahoma City Thunder",
-          "casa": "Betfair",
-          "cuota": 2.66,
-          "apuesta_clp": 3500,
-          "retorno_clp": 9310
+          "casa": "888sport",
+          "cuota": 2.6,
+          "apuesta_clp": 4000,
+          "retorno_clp": 10400
         }
       ],
       "tipo": "MATCHED_BETTING"
@@ -112,24 +60,24 @@
       "id": "85a2379bc49135f2759709e55af0c4c6",
       "deporte": "NBA",
       "evento": "Golden State Warriors vs Denver Nuggets",
-      "fecha_utc": "2026-12-26T03:30:00Z",
-      "rentabilidad_pct": -0.48,
+      "fecha_utc": "2026-12-26T03:40:00Z",
+      "rentabilidad_pct": -0.09,
       "inversion_clp": 10000,
-      "ganancia_neta_clp": -690,
+      "ganancia_neta_clp": -400,
       "apuestas": [
         {
           "resultado": "Denver Nuggets",
           "casa": "Betfair",
-          "cuota": 1.59,
-          "apuesta_clp": 6500,
-          "retorno_clp": 10335
+          "cuota": 1.6,
+          "apuesta_clp": 6000,
+          "retorno_clp": 9600
         },
         {
           "resultado": "Golden State Warriors",
-          "casa": "1xBet",
+          "casa": "Betfair",
           "cuota": 2.66,
-          "apuesta_clp": 3500,
-          "retorno_clp": 9310
+          "apuesta_clp": 4000,
+          "retorno_clp": 10640
         }
       ],
       "tipo": "MATCHED_BETTING"
